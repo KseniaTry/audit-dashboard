@@ -36,7 +36,7 @@ const Checkbox = <T extends string>({
 }: CheckboxData<T>) => {
   const { t } = useTranslation();
   const wrapperClass =
-    'relative flex items-center px-3 md:text-[13px] md:min-w-[150px] uppercase border border-border-warm border-2 bg-field-bg cursor-pointer';
+    'relative flex items-center px-3 md:text-[13px] md:min-w-[150px] uppercase border border-border-warm border-2 bg-field-bg cursor-pointer min-w-0 w-full';
   const isActiveOptionsClass = isOpen ? 'flex' : 'hidden';
   const choosenData = value.length === 0 ? placeholder : value.join(', ');
   const positionClass = isBottom ? 'bottom-full' : 'top-full';
@@ -68,7 +68,7 @@ const Checkbox = <T extends string>({
   };
 
   return (
-    <div className="flex flex-col flex-wrap gap-2 w-full">
+    <div className="flex flex-col flex-wrap gap-2 w-full min-w-0">
       {labelText ? (
         <p className="tracking-widest uppercase text-[14px]">
           {labelText}
@@ -85,9 +85,12 @@ const Checkbox = <T extends string>({
       <fieldset className={twMerge(wrapperClass, className)}>
         <div
           onClick={() => (isOpen ? setCheckboxOpen(null) : setCheckboxOpen(id))}
-          className={twMerge('flex items-center overflow-hidden p-1', heightClass)}
+          className={twMerge('flex items-center w-full min-w-0 overflow-hidden p-1', heightClass)}
         >
-          {choosenData}
+          <span className='truncate w-full block'>
+            {choosenData}
+          </span>
+
         </div>
         {/* выпадающий список */}
         <div
