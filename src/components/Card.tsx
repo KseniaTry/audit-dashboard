@@ -1,17 +1,18 @@
 import { Issue } from '../types';
 import { useTranslation } from 'react-i18next';
 import Button from './ui/Button';
-import Plus from './icons/Plus';
 import { Variants } from '../types';
 import { twMerge } from 'tailwind-merge';
+import Edit from './icons/Edit';
 
 interface CardsData {
   issue: Issue;
-  onIssueClick: (id: number | null) => void;
+  onIssueClick: (id: string | null) => void;
   displayNumber: number,
+  isMobile: boolean
 }
 
-const Card = ({ issue, onIssueClick, displayNumber }: CardsData) => {
+const Card = ({ issue, onIssueClick, displayNumber, isMobile }: CardsData) => {
   const { t } = useTranslation();
 
   const cardsClass = `
@@ -59,13 +60,22 @@ const Card = ({ issue, onIssueClick, displayNumber }: CardsData) => {
   const riskLevelVariant = riskLevelVariants[issue.riskLevel];
 
   return (
-    <div key={issue.id} className={cardsClass} tabIndex={0} onClick={() => onIssueClick(issue.id)}>
-      {/* кнопка "добавить" на мобильной версии */}
+    <div key={issue.id} className={cardsClass} tabIndex={0} onClick={() => {
+      if (!isMobile) {
+        onIssueClick(issue.id)
+      }
+    }}>
+      {/* кнопка "редактировать" на мобильной версии */}
       <Button
         type="button"
-        className="md:hidden p-1 col-start-4 row-start-1 border-accent rounded-lg font-bold w-[25px] h-[25px] ml-auto"
+        onClick={(e) => {
+          e.stopPropagation()
+          onIssueClick(issue.id)
+        }}
+        className="md:hidden p-1 col-start-4 row-start-1 border-accent rounded-sm font-bold w-[25px] h-[25px] ml-auto"
+        aria-label={t('edit')}
       >
-        <Plus className="text-accent" />
+        <Edit className="text-accent" />
       </Button>
       {/* обертка для карточки на мобилке (чтобы № и название проверки были вплотную) */}
       <div className="flex items-baseline gap-2 col-start-1 col-end-4 row-start-1 md:contents">
