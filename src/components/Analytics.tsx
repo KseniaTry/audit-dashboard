@@ -100,13 +100,19 @@ const Analytics = ({ riskLevels, statuses, years, issues, isFilterActive }: Anal
         </div>
         {/* ТАБЫ */}
         <div className="flex gap-3">
-          <Button type="button" isActive={tabActive === 'all'} onClick={() => setTabActive('all')} disabled={isFilterActive}>
+          <Button
+            type="button"
+            isActive={tabActive === 'all'}
+            onClick={() => setTabActive('all')}
+            className="md:text-[12px] text-[10px]"
+            disabled={isFilterActive}>
             {t('analytics.totalIssues')} <span>({totalIssues})</span>
           </Button>
           <Button
             type="button"
             isActive={tabActive === 'active'}
             onClick={() => setTabActive('active')}
+            className="md:text-[12px] text-[10px]"
             disabled={isFilterActive}
           >
             {t('analytics.totalActiveIssues')} <span>({totalActiveIssues})</span>
