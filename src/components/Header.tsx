@@ -28,7 +28,7 @@ const Header = ({ onModalOpen }: HeaderData) => {
             type="button"
             variant="secondary"
             onClick={() => onModalOpen('add')}
-            className="w-full sm:w-auto"
+            className="w-full sm:w-auto text-[10px] md:text-[12px]"
           >
             <Plus className="text-text-light w-[30px] h-[30px]" />
             {t('add')}
@@ -36,7 +36,7 @@ const Header = ({ onModalOpen }: HeaderData) => {
 
           <Button
             type="button"
-            className="border-none w-full sm:w-auto"
+            className="border-none w-full sm:w-auto text-[10px] md:text-[12px]"
             onClick={() => onModalOpen('departmentReport')}
           >
             <Download className={reportIconClass} />
@@ -45,7 +45,7 @@ const Header = ({ onModalOpen }: HeaderData) => {
 
           <Button
             type="button"
-            className="border-none w-full sm:w-auto"
+            className="border-none w-full sm:w-auto text-[10px] md:text-[12px]"
             onClick={() => onModalOpen('managementReport')}
           >
             <Download className={reportIconClass} />
