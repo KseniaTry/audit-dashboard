@@ -50,7 +50,7 @@ const Filters = ({
     onFiltersChange(key, newValue);
   };
 
-  const widthClass = 'w-full md:flex-1 min-w-0 max-w-full';
+  const widthClass = 'w-full md:flex-1 md:basis-0 min-w-0';
   const statusVariants: Record<string, Variants> = {
     open: 'warning',
     closed: 'success',
@@ -75,37 +75,39 @@ const Filters = ({
             <Button
               type="reset"
               onClick={() => onReset()}
-              className="md:ml-auto md:w-auto text-[11px] font-semibold text-accent hover:text-accent md:text-text-muted md:bg-transparent text-accent rounded-lg px-3 py-1.5 border-accent md:border-none"
+              className="md:ml-auto md:w-auto text-[9px] md:text-[11px] font-semibold text-accent hover:text-accent md:text-text-muted md:bg-transparent text-accent rounded-lg px-3 py-1.5 border-accent md:border-none"
             >
               {t('filters.reset')}
             </Button>
           </div>
 
-          {/* <div className="flex flex-col md:flex-row gap-2 w-full"> */}
           {/* ПОИСК */}
           <div className="w-full flex flex-wrap gap-3">
             <div className="w-full flex flex-wrap gap-2">
-              <Input
-                type="text"
-                id="search"
-                name="search"
-                value={filters.search ?? ''}
-                onChange={(e) => onFiltersChange('search', e.target.value)}
-                className="text-[10px] md:text-[13px] h-8 p-[7px] px-3 text-text-main"
-                wrapperExtraClass={widthClass}
-                placeholder={t('filters.search')}
-              />
-              <Button
-                type="button"
-                className="border-none h-[36px]"
-                onClick={() => onFiltersChange('search', '')}
-              >
-                <Close className="text-text-muted hover:text-accent transition-colors h-5 w-5" />
-              </Button>
+              <div className='flex justify-between w-full gap-3'>
+                <Input
+                  type="text"
+                  id="search"
+                  name="search"
+                  value={filters.search ?? ''}
+                  onChange={(e) => onFiltersChange('search', e.target.value)}
+                  className="text-[10px] md:text-[13px] h-8 p-[7px] px-3 text-text-main"
+                  wrapperExtraClass={widthClass}
+                  placeholder={t('filters.search')}
+                />
+                <Button
+                  type="button"
+                  className="border-none h-[36px]"
+                  onClick={() => onFiltersChange('search', '')}
+                >
+                  <Close className="text-text-muted hover:text-accent transition-colors h-5 w-5" />
+                </Button>
+              </div>
               <p className="w-full">{t('filters.searchComment')}</p>
             </div>
-            {/* ПРОВЕРКИ */}
-            <div className="w-full flex gap-3 flex-wrap">
+
+            <div className="w-full flex gap-3 flex-wrap md:flex-nowrap">
+              {/* ПРОВЕРКИ */}
               <Checkbox
                 id={'inspections'}
                 options={inspections}
@@ -158,7 +160,7 @@ const Filters = ({
               type="button"
               isActive={filters.statuses.length === 0}
               onClick={() => onFiltersChange('statuses', [])}
-              className="text-[10px] md:text-[12px]"
+              className="p-1 md:p-2 text-[9px] md:text-[12px]"
             >
               {t('filters.allStatuses')}
             </Button>
@@ -171,7 +173,7 @@ const Filters = ({
                   variant={variant}
                   isActive={filters.statuses.includes(status)}
                   onClick={() => handleButtonClick(status, STATUSES, 'statuses')}
-                  className="text-[10px] md:text-[12px]"
+                  className="p-1 md:p-2 text-[9px] md:text-[12px]"
                 >
                   {t(`statuses.${status}`)}
                 </Button>
@@ -180,12 +182,12 @@ const Filters = ({
           </div>
 
           {/* РИСКИ */}
-          <div className="flex md:w-full gap-2 flex-wrap whitespace-normal">
+          <div className="flex w-full gap-2 flex-wrap whitespace-normal">
             <Button
               type="button"
               isActive={filters.riskLevels.length === 0}
               onClick={() => onFiltersChange('riskLevels', [])}
-              className="text-[10px] md:text-[12px]"
+              className="p-1 md:p-2 text-[9px] md:text-[12px]"
             >
               {t('filters.allRiskLevels')}
             </Button>
@@ -199,7 +201,7 @@ const Filters = ({
                   onClick={() => handleButtonClick(riskLevel, RISK_LEVELS, 'riskLevels')}
                   key={riskLevel}
                   variant={variant}
-                  className="text-[10px] md:text-[12px]"
+                  className="p-1 md:p-2 text-[9px] md:text-[12px]"
                 >
                   {t(`riskLevels.${riskLevel}`)}
                 </Button>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { twMerge } from 'tailwind-merge';
 
 interface SwitchData {
   text: string;
@@ -6,11 +7,12 @@ interface SwitchData {
   name: string;
   checked: boolean;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  labelClass?: string;
 }
 
-const Switch = ({ text, id, name, checked, onChange }: SwitchData) => {
+const Switch = ({ text, id, name, checked, onChange, labelClass }: SwitchData) => {
   return (
-    <label className="flex justify-start items-center flex-wrap cursor-pointer" htmlFor={id}>
+    <label className={twMerge("flex justify-start items-center flex-wrap cursor-pointer", labelClass)} htmlFor={id}>
       <input
         className="sr-only peer"
         id={id}

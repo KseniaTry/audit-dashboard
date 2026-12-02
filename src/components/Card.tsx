@@ -1,17 +1,18 @@
 import { Issue } from '../types';
 import { useTranslation } from 'react-i18next';
 import Button from './ui/Button';
-import Plus from './icons/Plus';
 import { Variants } from '../types';
 import { twMerge } from 'tailwind-merge';
+import Edit from './icons/Edit';
+import { format, parseISO } from 'date-fns';
 
 interface CardsData {
   issue: Issue;
-  onIssueClick: (id: number | null) => void;
-  displayNumber: number,
+  onIssueClick: (id: string | null) => void;
+  isMobile: boolean
 }
 
-const Card = ({ issue, onIssueClick, displayNumber }: CardsData) => {
+const Card = ({ issue, onIssueClick, isMobile }: CardsData) => {
   const { t } = useTranslation();
 
   const cardsClass = `
@@ -23,7 +24,7 @@ const Card = ({ issue, onIssueClick, displayNumber }: CardsData) => {
             md:rounded-none md:shadow-none md:border-l-accent
             md:border-r-0 md:border-t md:border-b md:border-border-warm cursor-pointer animate-[fadeIn_0.2s_ease-in-out]`;
   const labelClass =
-    'md:hidden mb-[5px] text-[10px] text-text-muted font-medium uppercase block tracking-wider';
+    'md:hidden mb-[5px] max-[360px]:text-[9px] text-[10px] text-text-muted font-medium uppercase block tracking-wider';
   const inspectionDatesClass = 'flex gap-[5px] items-center';
   const recommendationClass = 'mb-[5px] text-[13px] md:text-[12px] md:mb-0';
   const violationClass = 'md:font-normal md:mb-0 font-bold mb-[5px] text-[12px]';
@@ -59,20 +60,29 @@ const Card = ({ issue, onIssueClick, displayNumber }: CardsData) => {
   const riskLevelVariant = riskLevelVariants[issue.riskLevel];
 
   return (
-    <div key={issue.id} className={cardsClass} tabIndex={0} onClick={() => onIssueClick(issue.id)}>
-      {/* кнопка "добавить" на мобильной версии */}
+    <div key={issue.id} className={cardsClass} tabIndex={0} onClick={() => {
+      if (!isMobile) {
+        onIssueClick(issue.id)
+      }
+    }}>
+      {/* кнопка "редактировать" на мобильной версии */}
       <Button
         type="button"
-        className="md:hidden p-1 col-start-4 row-start-1 border-accent rounded-lg font-bold w-[25px] h-[25px] ml-auto"
+        onClick={(e) => {
+          e.stopPropagation()
+          onIssueClick(issue.id)
+        }}
+        className="md:hidden p-1 col-start-4 row-start-1 border-accent rounded-sm font-bold w-[25px] h-[25px] ml-auto"
+        aria-label={t('edit')}
       >
-        <Plus className="text-accent" />
+        <Edit className="text-accent" />
       </Button>
       {/* обертка для карточки на мобилке (чтобы № и название проверки были вплотную) */}
       <div className="flex items-baseline gap-2 col-start-1 col-end-4 row-start-1 md:contents">
         <div className="font-bold text-gray-400">
           <p>
             <span className="md:hidden">{t('table.number')}</span>
-            {displayNumber}
+            {issue.number}
           </p>
         </div>
         <div>
@@ -82,8 +92,9 @@ const Card = ({ issue, onIssueClick, displayNumber }: CardsData) => {
         </div>
       </div>
       {/* остальные колонки */}
-      <div className="md:hidden col-start-1 col-end-2 row-start-2">
-        <p className={labelClass}>{t('table.inspectionPeriod')}</p>
+      {/* ПОДПИСЬ НА МОБИЛКЕ */}
+      <div className="md:hidden min-[400px]:col-span-full col-start-1 md:col-end-2 row-start-2">
+        <p className={twMerge(labelClass, 'self-center mb-0')}>{t('table.inspectionPeriod')}</p>
       </div>
       {/* ДАТА НАЧАЛА ПРОВЕРКИ */}
       <div
@@ -94,7 +105,7 @@ const Card = ({ issue, onIssueClick, displayNumber }: CardsData) => {
         )}
       >
         <p className="md:hidden">c</p>
-        <p>{issue.startInspectionDate}</p>
+        <p className='whitespace-nowrap'>{format(parseISO(issue.startInspectionDate), 'dd.MM.yy')}</p>
       </div>
       {/* ДАТА ОКОНЧАНИЯ ПРОВЕРКИ */}
       <div
@@ -105,7 +116,7 @@ const Card = ({ issue, onIssueClick, displayNumber }: CardsData) => {
         )}
       >
         <p className="md:hidden">по</p>
-        <p>{issue.endInspectionDate === null ? '-' : issue.endInspectionDate}</p>
+        <p className='whitespace-nowrap'>{issue.endInspectionDate === null ? '-' : format(parseISO(issue.endInspectionDate), 'dd.MM.yy')}</p>
       </div>
       {/* НАРУШЕНИЕ */}
       <div className={twMerge(resetMdClass, 'px-1 col-start-1 col-end-5 row-start-3')}>
@@ -141,8 +152,9 @@ const Card = ({ issue, onIssueClick, displayNumber }: CardsData) => {
           'max-w-[90px] max-[400px]:col-start-3 col-start-2 col-end-3 row-start-4',
         )}
       >
-        <p className={twMerge(baseBadgeClass, colorClasses[riskLevelVariant])}>
+        <p className={twMerge(baseBadgeClass, colorClasses[riskLevelVariant], 'w-max')}>
           {t(`riskLevels.${issue.riskLevel}`)}
+          <span className='md:hidden'> риск</span>
         </p>
       </div>
       {/* ОТВЕТСТВЕННОЕ ПОДРАЗДЕЛЕНИЕ */}
@@ -170,12 +182,12 @@ const Card = ({ issue, onIssueClick, displayNumber }: CardsData) => {
       {/* ПЛАНОВАЯ ДАТА ИСПОЛНЕНИЯ */}
       <div className={twMerge(resetMdClass, 'col-start-1 col-end-3 row-start-7')}>
         <p className={labelClass}>{t('table.scheduledDate')}</p>
-        <p> {issue.scheduledDate}</p>
+        <p> {format(parseISO(issue.scheduledDate), 'dd.MM.yy')}</p>
       </div>
       {/* ФАКТИЧЕСКАЯ ДАТА ИСПОЛНЕНИЯ */}
       <div className={twMerge(resetMdClass, 'col-start-3 col-end-5 row-start-7')}>
         <p className={labelClass}>{t('table.executionDate')}</p>
-        <p>{issue.executionDate === null ? '-' : issue.executionDate}</p>
+        <p>{issue.executionDate === null ? '-' : format(parseISO(issue.executionDate), 'dd.MM.yy')}</p>
       </div>
     </div>
   );

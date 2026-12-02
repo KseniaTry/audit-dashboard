@@ -192,7 +192,7 @@ const Dashboard = () => {
 
   // СТИЛИ
   const titleWrapperClass = 'flex flex-wrap flex-col-reverse px-4 mt-4';
-  const titleClass = 'md:text-[40px] w-full text-[23px]';
+  const titleClass = 'md:text-[40px] w-full text-[20px]';
   const secondTitleClass =
     'md:text-[13px] tracking-widest uppercase font-semibold text-accent text-[10px]';
 

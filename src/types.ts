@@ -29,6 +29,7 @@ export type Issue = {
   executionDate?: string | null;
   status?: Statuses;
   isRemoved?: boolean;
+  number?: number;
 };
 
 export interface DepartmentReportData {

@@ -10,6 +10,7 @@ export const resources = {
       logoTitle: 'AU',
       add: 'Добавить',
       ok: 'Ок',
+      edit: 'Редактировать',
       status: 'Статус',
       clear: 'Cбросить',
       save: 'Сохранить',

@@ -24,7 +24,7 @@ const Modal = ({
 }: ModalData) => {
   const { t } = useTranslation();
   const openClass = isOpen ? 'flex' : 'hidden';
-  const sizeClass = size === 'full' ? 'md:h-[90%]' : 'h-max';
+  const sizeClass = size === 'full' ? 'h-dvh md:h-[90dvh]' : 'max-h-dvh md:max-h-[90dvh]';
   const positionClass = position === 'center' ? 'items-center' : 'items-end';
 
   return (
@@ -32,7 +32,7 @@ const Modal = ({
       className={`${openClass} fixed inset-0 z-50 ${positionClass} justify-center md:items-center md:p-4 bg-black/20 backdrop-blur-sm`}
     >
       <div
-        className={`w-full h-full md:w-[60%] ${sizeClass} bg-modal-bg border border-border-warm rounded-xl overflow-y-auto`}
+        className={`w-full md:w-[60%] ${sizeClass} bg-modal-bg border border-border-warm rounded-xl overflow-y-auto`}
       >
         {/* ЗАГОЛОВОК */}
         <header className="bg-light p-4 border-b border-b-border-warm">
@@ -41,7 +41,7 @@ const Modal = ({
               <p className="tracking-widest uppercase text-[10px] text-accent font-semibold">
                 {t(`modals.${modalType}`)}
               </p>
-              <h1 className="text-[20px] w-full max-[768px]:text-[23px]">{title}</h1>
+              <h1 className="md:text-[20px] w-full text-[18px]">{title}</h1>
             </div>
             <Button
               type="button"

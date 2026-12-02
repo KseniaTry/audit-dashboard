@@ -12,6 +12,7 @@ import { addIssue, selectAllIssues } from '../slices/issuesSlice';
 import { differenceInDays, parseISO } from 'date-fns';
 import { nanoid } from '@reduxjs/toolkit';
 import { deepEqual } from '../utils';
+import { twMerge } from 'tailwind-merge';
 
 interface AddModalProps {
   riskLevels: RiskLevels[];
@@ -140,15 +141,19 @@ const AddModal = ({
     }));
   };
 
+  const inspectionButtonClass = "p-1 text-[10px] md:text-[12px]"
+  const textSizeClass = 'text-[11px] md:text-[12px]'
+  const modalButtonClass = 'text-[10px] md:text-[13px]'
+
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <div className="flex flex-wrap justify-between items-center p-5 gap-3">
+      <div className="flex flex-wrap justify-between items-center p-4 gap-3">
         {/* ПРОВЕРКА */}
-        <div className="flex gap-2 p-1">
+        <div className="flex flex-wrap gap-2 p-1">
           <Button
             type="button"
             onClick={() => handleInspectionType('existed')}
-            className="p-1"
+            className={inspectionButtonClass}
             isActive={inspectionType === 'existed'}
             disabled={allIssues.length === 0}
           >
@@ -157,7 +162,7 @@ const AddModal = ({
           <Button
             type="button"
             onClick={() => handleInspectionType('new')}
-            className="p-1"
+            className={inspectionButtonClass}
             isActive={inspectionType === 'new'}
           >
             {t('addModal.newInspection')}
@@ -178,6 +183,7 @@ const AddModal = ({
             required={true}
             errorText={errors.inspection}
             className={'normal-case'}
+            labelClass={textSizeClass}
           />
         ) : (
           <SelectInput
@@ -202,6 +208,8 @@ const AddModal = ({
             }}
             required={true}
             errorText={errors.inspection}
+            labelClass={textSizeClass}
+            className={textSizeClass}
           />
         )}
 
@@ -219,6 +227,8 @@ const AddModal = ({
           required={true}
           errorText={errors.startInspectionDate}
           disabled={inspectionType === 'existed'}
+          labelClass={textSizeClass}
+          className={textSizeClass}
         />
 
         {/* ДАТА ОКОНЧАНИЯ ПРОВЕРКИ */}
@@ -235,6 +245,8 @@ const AddModal = ({
           required={true}
           errorText={errors.endInspectionDate}
           disabled={inspectionType === 'existed'}
+          labelClass={textSizeClass}
+          className={textSizeClass}
         />
 
         {/* НАРУШЕНИЕ */}
@@ -250,8 +262,9 @@ const AddModal = ({
           rows={5}
           required={true}
           widthClass={'w-full'}
-          className={'normal-case'}
+          className={twMerge('normal-case', textSizeClass)}
           errorText={errors.violation}
+          labelClass={textSizeClass}
         />
 
         {/* РЕКОМЕНДАЦИЯ */}
@@ -267,8 +280,9 @@ const AddModal = ({
           rows={5}
           required={true}
           widthClass={'w-full'}
-          className={'normal-case'}
+          className={twMerge('normal-case', textSizeClass)}
           errorText={errors.recommendation}
+          labelClass={textSizeClass}
         />
 
         {/* УРОВНИ РИСКА */}
@@ -286,6 +300,8 @@ const AddModal = ({
           translateFn={(word) => t(`riskLevels.${word}`)}
           required={true}
           errorText={errors.riskLevel}
+          labelClass={textSizeClass}
+          className={textSizeClass}
         />
 
         {/* ПЛАНОВАЯ ДАТА */}
@@ -301,6 +317,8 @@ const AddModal = ({
           wrapperExtraClass={'md:w-[45%] w-full'}
           required={true}
           errorText={errors.scheduledDate}
+          labelClass={textSizeClass}
+          className={textSizeClass}
         />
 
         {/* ОТВЕТСТВЕННОЕ ССП */}
@@ -308,7 +326,7 @@ const AddModal = ({
           id={'departments'}
           options={departments}
           placeholder={t('addModal.addDepartment')}
-          className={'md:text-[15px]'}
+          className={textSizeClass}
           value={newIssueData.responsibleDepartment}
           onChange={(data: string[]) => {
             updateNewIssueData('responsibleDepartment', data);
@@ -321,6 +339,7 @@ const AddModal = ({
           isHeightFitContent={true}
           isRequired={true}
           errorText={errors.departments}
+          labelClass={textSizeClass}
         />
 
         {/* ОТВЕТСТВЕННОЕ ЛИЦО */}
@@ -328,7 +347,7 @@ const AddModal = ({
           id={'person'}
           options={persons}
           placeholder={t('addModal.addPerson')}
-          className={'md:text-[15px]'}
+          className={textSizeClass}
           value={newIssueData.responsiblePerson}
           onChange={(data: string[]) => {
             updateNewIssueData('responsiblePerson', data);
@@ -341,6 +360,7 @@ const AddModal = ({
           isHeightFitContent={true}
           isRequired={true}
           errorText={errors.persons}
+          labelClass={textSizeClass}
         />
       </div>
 
@@ -348,6 +368,7 @@ const AddModal = ({
       <footer className="flex justify-end items-center gap-3 border-t border-border-warm p-4">
         <Button
           type="button"
+          className={modalButtonClass}
           onClick={() => {
             resetData();
             onClose();
@@ -355,8 +376,10 @@ const AddModal = ({
         >
           {t('cancel')}
         </Button>
-
-        <Button type="submit" variant="secondary">
+        <Button
+          type="submit"
+          className={modalButtonClass}
+          variant="secondary">
           {t('save')}
         </Button>
       </footer>
