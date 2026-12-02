@@ -7,7 +7,6 @@ import Button from './ui/Button';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../store';
 import { setReportDate } from '../slices/issuesSlice';
-import { ITEMS_PER_PAGE } from '../const';
 
 interface TableData {
   issues: Issue[];
