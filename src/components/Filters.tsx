@@ -75,7 +75,7 @@ const Filters = ({
             <Button
               type="reset"
               onClick={() => onReset()}
-              className="md:ml-auto md:w-auto text-[11px] font-semibold text-accent hover:text-accent md:text-text-muted md:bg-transparent text-accent rounded-lg px-3 py-1.5 border-accent md:border-none"
+              className="md:ml-auto md:w-auto text-[9px] md:text-[11px] font-semibold text-accent hover:text-accent md:text-text-muted md:bg-transparent text-accent rounded-lg px-3 py-1.5 border-accent md:border-none"
             >
               {t('filters.reset')}
             </Button>
@@ -160,7 +160,7 @@ const Filters = ({
               type="button"
               isActive={filters.statuses.length === 0}
               onClick={() => onFiltersChange('statuses', [])}
-              className="text-[10px] md:text-[12px]"
+              className="p-1 md:p-2 text-[9px] md:text-[12px]"
             >
               {t('filters.allStatuses')}
             </Button>
@@ -173,7 +173,7 @@ const Filters = ({
                   variant={variant}
                   isActive={filters.statuses.includes(status)}
                   onClick={() => handleButtonClick(status, STATUSES, 'statuses')}
-                  className="text-[10px] md:text-[12px]"
+                  className="p-1 md:p-2 text-[9px] md:text-[12px]"
                 >
                   {t(`statuses.${status}`)}
                 </Button>
@@ -187,7 +187,7 @@ const Filters = ({
               type="button"
               isActive={filters.riskLevels.length === 0}
               onClick={() => onFiltersChange('riskLevels', [])}
-              className="text-[10px] md:text-[12px]"
+              className="p-1 md:p-2 text-[9px] md:text-[12px]"
             >
               {t('filters.allRiskLevels')}
             </Button>
@@ -201,7 +201,7 @@ const Filters = ({
                   onClick={() => handleButtonClick(riskLevel, RISK_LEVELS, 'riskLevels')}
                   key={riskLevel}
                   variant={variant}
-                  className="text-[10px] md:text-[12px]"
+                  className="p-1 md:p-2 text-[9px] md:text-[12px]"
                 >
                   {t(`riskLevels.${riskLevel}`)}
                 </Button>

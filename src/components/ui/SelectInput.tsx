@@ -8,6 +8,7 @@ interface SelectInputData extends SelectHTMLAttributes<HTMLSelectElement> {
   placeholder?: string; // если нужно добавить какие-то данные помимо переданных optionsArrayData, допустим 'все проверки'/'все риски' и тд
   translateFn?: (word: string) => string; // если нужно вставить перевод i18n
   errorText?: string;
+  labelClass?: string;
 }
 
 const SelectInput = ({
@@ -18,6 +19,7 @@ const SelectInput = ({
   translateFn,
   errorText = '',
   className,
+  labelClass,
   ...props
 }: SelectInputData) => {
   const wrapperClass = 'flex flex-col flex-wrap gap-2';
@@ -28,7 +30,7 @@ const SelectInput = ({
   return (
     <div className={twMerge(wrapperClass, widthClass)}>
       {labelText ? (
-        <label className="tracking-widest uppercase text-[13px]">
+        <label className={twMerge("tracking-widest uppercase text-[13px]", labelClass)}>
           {labelText}
           {props.required && <span className="text-red-500 ml-1">*</span>}
           {errorText === '' ? (

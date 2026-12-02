@@ -3,6 +3,7 @@ import Download from './icons/Download';
 import Plus from './icons/Plus';
 import Button from './ui/Button';
 import { ModalActiveType } from '../types';
+import { twMerge } from 'tailwind-merge';
 
 interface HeaderData {
   onModalOpen: (type: ModalActiveType) => void;
@@ -10,7 +11,7 @@ interface HeaderData {
 
 const Header = ({ onModalOpen }: HeaderData) => {
   const { t } = useTranslation();
-  const reportIconClass = 'text-text-main w-[30px] h-[30px]';
+  const reportIconClass = 'text-text-main w-[20px] h-[20px] md:w-[30px] md:h-[30px]';
 
   return (
     <header className="p-4 bg-light border-b border-b-border-warm">
@@ -30,7 +31,7 @@ const Header = ({ onModalOpen }: HeaderData) => {
             onClick={() => onModalOpen('add')}
             className="w-full sm:w-auto text-[10px] md:text-[12px]"
           >
-            <Plus className="text-text-light w-[30px] h-[30px]" />
+            <Plus className={twMerge(reportIconClass, 'text-text-light')} />
             {t('add')}
           </Button>
 
