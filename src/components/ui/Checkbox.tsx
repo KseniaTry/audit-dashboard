@@ -14,6 +14,7 @@ interface CheckboxData<T extends string> {
   setCheckboxOpen: (state: string | null) => void;
   isRequired?: boolean;
   labelText?: string; // если нужен лейбл (название) для поля
+  labelClass?: string;
   isBottom?: boolean;
   isHeightFitContent?: boolean;
   errorText?: string; // если выявлена ошибка валидации и нужно показать текст ошибки для пользователя
@@ -30,6 +31,7 @@ const Checkbox = <T extends string>({
   setCheckboxOpen,
   isRequired = false,
   labelText,
+  labelClass,
   isBottom = false,
   isHeightFitContent = false,
   errorText,
@@ -70,7 +72,7 @@ const Checkbox = <T extends string>({
   return (
     <div className="flex flex-col flex-wrap gap-2 w-full min-w-0">
       {labelText ? (
-        <p className="tracking-widest uppercase text-[14px]">
+        <p className={twMerge('tracking-widest uppercase text-[14px]', labelClass)}>
           {labelText}
           {isRequired ? <span className="text-danger ml-1">*</span> : ''}
           {errorText === '' ? (

@@ -24,7 +24,7 @@ const Modal = ({
 }: ModalData) => {
   const { t } = useTranslation();
   const openClass = isOpen ? 'flex' : 'hidden';
-  const sizeClass = size === 'full' ? 'md:h-[90%] h-full' : 'h-full';
+  const sizeClass = size === 'full' ? 'h-dvh md:h-[90dvh]' : 'max-h-dvh md:max-h-[90dvh]';
   const positionClass = position === 'center' ? 'items-center' : 'items-end';
 
   return (

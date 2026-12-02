@@ -5,9 +5,10 @@ interface TextareaData extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   labelText?: string;
   widthClass?: string;
   errorText?: string;
+  labelClass?: string;
 }
 
-const Textarea = ({ labelText, widthClass, errorText = '', className, ...props }: TextareaData) => {
+const Textarea = ({ labelText, widthClass, errorText = '', labelClass, className, ...props }: TextareaData) => {
   const wrapperClass = 'flex flex-col flex-wrap gap-2';
   const inputClass =
     'w-full border border-border-warm md:min-w-[150px] border-2 p-2 bg-field-bg uppercase cursor-pointer text-[14px]';
@@ -16,7 +17,7 @@ const Textarea = ({ labelText, widthClass, errorText = '', className, ...props }
   return (
     <div className={twMerge(wrapperClass, widthClass)}>
       {labelText ? (
-        <label className="tracking-widest uppercase text-[15px]">
+        <label className={twMerge('tracking-widest uppercase text-[15px]', labelClass)}>
           {labelText}
           {props.required && <span className="text-danger ml-1">*</span>}
           {errorText === '' ? (

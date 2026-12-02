@@ -11,7 +11,7 @@ import { ITEMS_PER_PAGE } from '../const';
 
 interface TableData {
   issues: Issue[];
-  onIssueClick: (id: number | null) => void;
+  onIssueClick: (id: string | null) => void;
   onShowMoreClick: () => void;
   onPaginationClick: (page: number) => void;
   currentPage: number;
@@ -50,10 +50,11 @@ const Table = ({
               labelText={t('reportDate')}
               value={reportDate}
               onChange={(e) => dispatch(setReportDate(e.target.value))}
-              wrapperExtraClass="flex-row items-center normal-case flex-nowrap"
-              className="w-auto"
+              wrapperExtraClass="flex-row items-center normal-case flex-nowrap "
+              className="w-auto p-1 md:p-2 text-[12px] md:text-[14px]"
+              labelClass='text-[12px] md:text-[14px]'
             />
-            <p className="normal-case tracking-widest text-[14px]">
+            <p className="normal-case tracking-widest text-[12px] md:text-[14px]">
               {t('totalIssues')}
               <span className="font-semibold">{totalIssues}</span>
             </p>
@@ -80,9 +81,8 @@ const Table = ({
             <div>{t('table.scheduledDate')}</div>
             <div>{t('table.executionDate')}</div>
           </div>
-          {issues?.map((issue, index) => {
-            const displayNumber = isMobile ? index + 1 : (currentPage - 1) * ITEMS_PER_PAGE + index + 1
-            return <Card key={issue.id} issue={issue} onIssueClick={onIssueClick} displayNumber={displayNumber} />;
+          {issues?.map((issue) => {
+            return <Card key={issue.id} issue={issue} onIssueClick={onIssueClick} isMobile={isMobile} />;
           })}
         </div>
         <Button
