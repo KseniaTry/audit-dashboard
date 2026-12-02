@@ -58,7 +58,9 @@ const ChangeModal = ({ issueId, onClose }: ChangeModalData) => {
   };
 
   const borderClass = 'border border-border-warm bg-light p-4';
-  const titleClass = 'tracking-widest uppercase text-[14px]';
+  const titleClass = 'tracking-widest uppercase text-[11px] md:text-[12px]';
+  const textSizeClass = 'text-[11px] md:text-[12px]'
+  const modalButtonClass = 'text-[10px] md:text-[13px]'
   const statusStyles = {
     open: 'p-1 bg-warning/10 text-status-warning border border-open uppercase',
     closed: 'p-1 bg-success/10 border border-success text-success uppercase',
@@ -71,7 +73,7 @@ const ChangeModal = ({ issueId, onClose }: ChangeModalData) => {
       {/* НАЗВАНИЕ ПРОВЕРКИ */}
       <div className={twMerge(borderClass, 'flex flex-col gap-1')}>
         <p className={titleClass}>{t('table.inspection')}</p>
-        <p>
+        <p className='text-[12px] md:text-[15px]'>
           {t('table.number')} {activeIssue.number} - {activeIssue.inspection}
         </p>
       </div>
@@ -83,6 +85,8 @@ const ChangeModal = ({ issueId, onClose }: ChangeModalData) => {
         value={currentScheduledDate}
         onChange={(e) => setSheduledDate(e.target.value)}
         wrapperExtraClass={'w-auto'}
+        labelClass={textSizeClass}
+        className={textSizeClass}
       />
 
       {/* ДАТА ИСПОЛНЕНИЯ */}
@@ -93,6 +97,8 @@ const ChangeModal = ({ issueId, onClose }: ChangeModalData) => {
         value={currentExecutionDate}
         onChange={(e) => setExecutionDate(e.target.value)}
         wrapperExtraClass={'w-auto'}
+        labelClass={textSizeClass}
+        className={textSizeClass}
       />
 
       {/* ПЕРЕКЛЮЧЕНИЕ НА СТАТУС "СНЯТО" */}
@@ -106,22 +112,27 @@ const ChangeModal = ({ issueId, onClose }: ChangeModalData) => {
           name={'removed-switch'}
           onChange={handleSwitchChange}
           checked={switchActive}
+          labelClass={textSizeClass}
         />
       </div>
       {/* ПОКАЗ ТЕКУЩЕГО СТАТУСА */}
-      <div className={borderClass}>
-        <p className={titleClass}>
+      <div className={twMerge(borderClass, 'flex gap-2 justify-start items-center')}>
+        <p className={twMerge(titleClass)}>
           {t('changeModal.currentStatus')}
-          <span className={statusStyles[activeStatus]}>{t(`statuses.${activeStatus}`)}</span>
         </p>
+        <span className={twMerge(statusStyles[activeStatus], 'text-[11px] md:text-[12px]')}>{t(`statuses.${activeStatus}`)}</span>
       </div>
       {/* КНОПКИ */}
-      <footer className="flex justify-end items-center gap-3 border-t border-border-warm p-4">
-        <Button type="button" onClick={onClose}>
+      <footer className="flex flex-wrap justify-end items-center gap-2 border-t border-border-warm p-4">
+        <Button
+          type="button"
+          className={modalButtonClass}
+          onClick={onClose}>
           {t('cancel')}
         </Button>
         <Button
           variant="delete"
+          className={modalButtonClass}
           onClick={() => {
             onClose();
             dispatch(deleteIssue(issueId));
@@ -129,7 +140,10 @@ const ChangeModal = ({ issueId, onClose }: ChangeModalData) => {
         >
           {t('delete')}
         </Button>
-        <Button type="submit" variant="secondary">
+        <Button
+          type="submit"
+          className={modalButtonClass}
+          variant="secondary">
           {t('save')}
         </Button>
       </footer>
