@@ -52,9 +52,9 @@ const ManagementReport = ({ statuses, onClose }: ManagementReportData) => {
   }
 
   // классы
-  const countBaseClass = 'text-[17px] font-bold';
+  const countBaseClass = 'text-[14px] md:text-[16px] font-bold';
   const listItemClass =
-    'flex justify-between items-center bg-field-bg p-4 border border-border-warm tracking-wide';
+    'flex justify-between items-center bg-field-bg p-2 md:p-3 border border-border-warm tracking-wide text-[12px] md:text-[14px]';
   const countClass = {
     open: 'text-status-open ',
     closed: 'text-status-closed',
@@ -65,12 +65,14 @@ const ManagementReport = ({ statuses, onClose }: ManagementReportData) => {
   return (
     <form>
       <div className="flex flex-col flex-wrap p-5 gap-4">
-        <p className="tracking-wide">{t('managementReport.text', { reportDate: formattedReportDate })}</p>
+        <p className="tracking-wide text-[12px] md:text-[15px]">{t('managementReport.text', { reportDate: formattedReportDate })}</p>
         <Input
           type={'date'}
           labelText={t('reportDate')}
           id={'report-date'}
           value={reportDate}
+          labelClass='text-[11px] md:text-[13px]'
+          className='text-[13px] md:text-[15px]'
           onChange={(e) => {
             dispatch(setReportDate(e.target.value))
             setErrors((prev) => ({ ...prev, reportDate: '' }))
@@ -81,7 +83,7 @@ const ManagementReport = ({ statuses, onClose }: ManagementReportData) => {
         />
 
         <div className="border border-border-warm bg-light p-1">
-          <h2 className="tracking-widest uppercase text-[14px] p-1 my-2">
+          <h2 className="tracking-widest uppercase text-[12px] md:text-[14px] p-1 my-2">
             {t('managementReport.preview')}
           </h2>
           <ul>
@@ -106,11 +108,15 @@ const ManagementReport = ({ statuses, onClose }: ManagementReportData) => {
         </div>
       </div>
       <footer className="flex justify-end items-center gap-3 border-t border-border-warm p-4">
-        <Button type="button" onClick={onClose}>
+        <Button
+          type="button"
+          className='text-[10px] md:text-[13px]'
+          onClick={onClose}>
           {t('cancel')}
         </Button>
         <Button
           type="button"
+          className='text-[10px] md:text-[13px]'
           onClick={handleDownload}
           variant="secondary"
         >

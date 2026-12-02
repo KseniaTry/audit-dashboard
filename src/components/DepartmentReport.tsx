@@ -58,7 +58,7 @@ const DepartmentReport = ({ departments, onClose, issues, departmentReportData, 
   return (
     <form>
       <div className="flex flex-col flex-wrap p-5 gap-4">
-        <p className="tracking-wide">{t('departmentReport.text')}</p>
+        <p className="tracking-wide text-[13px] md:text-[16px]">{t('departmentReport.text')}</p>
         <Input
           type="date"
           labelText={t('reportDate')}
@@ -68,8 +68,8 @@ const DepartmentReport = ({ departments, onClose, issues, departmentReportData, 
             dispatch(setReportDate(e.target.value))
           }}
           wrapperExtraClass="flex-row items-center flex-nowrap"
-          labelClass='text-[13px]'
-          className="w-auto"
+          labelClass='text-[10px] md:text-[13px]'
+          className="w-auto text-[12px] md:text-[15px]"
           required={true}
           errorText={errors.reportDate}
         />
@@ -78,6 +78,8 @@ const DepartmentReport = ({ departments, onClose, issues, departmentReportData, 
           name={'department'}
           optionsArrayData={departments}
           widthClass={'w-full'}
+          labelClass='text-[10px] md:text-[13px]'
+          className="text-[12px] md:text-[15px]"
           placeholder={t('filters.allDepartments')}
           value={departmentReportData.department}
           onChange={(e) => {
@@ -92,11 +94,13 @@ const DepartmentReport = ({ departments, onClose, issues, departmentReportData, 
       <footer className="flex justify-end items-center gap-3 border-t border-border-warm p-4">
         <Button
           type="button"
+          className='text-[10px] md:text-[13px]'
           onClick={onClose}>
           {t('cancel')}
         </Button>
         <Button
           type="button"
+          className='text-[10px] md:text-[13px]'
           onClick={handleDownload}
           variant="secondary"
         >
