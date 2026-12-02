@@ -72,7 +72,7 @@ const ChangeModal = ({ issueId, onClose }: ChangeModalData) => {
       <div className={twMerge(borderClass, 'flex flex-col gap-1')}>
         <p className={titleClass}>{t('table.inspection')}</p>
         <p>
-          {t('table.number')} {issueId} - {activeIssue.inspection}
+          {t('table.number')} {activeIssue.number} - {activeIssue.inspection}
         </p>
       </div>
       {/* ПЛАНОВАЯ ДАТА (ДЛЯ ИНФО - ТОЛЬКО ДЛЯ ЧТЕНИЯ) */}

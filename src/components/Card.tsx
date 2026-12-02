@@ -9,11 +9,10 @@ import { format, parseISO } from 'date-fns';
 interface CardsData {
   issue: Issue;
   onIssueClick: (id: string | null) => void;
-  displayNumber: number,
   isMobile: boolean
 }
 
-const Card = ({ issue, onIssueClick, displayNumber, isMobile }: CardsData) => {
+const Card = ({ issue, onIssueClick, isMobile }: CardsData) => {
   const { t } = useTranslation();
 
   const cardsClass = `
@@ -83,7 +82,7 @@ const Card = ({ issue, onIssueClick, displayNumber, isMobile }: CardsData) => {
         <div className="font-bold text-gray-400">
           <p>
             <span className="md:hidden">{t('table.number')}</span>
-            {displayNumber}
+            {issue.number}
           </p>
         </div>
         <div>
