@@ -33,7 +33,6 @@ const issuesSlice = createSlice({
       state.reportDate = action.payload;
     },
     changeIssue: (state, action) => {
-      console.log(action.payload);
       issuesAdapter.updateOne(state, action.payload);
     },
   },
