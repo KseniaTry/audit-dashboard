@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Issue, RiskLevels, AddModalData } from '../types';
+import { Issue, RiskLevels, ModalData } from '../types';
 import { useState } from 'react';
 import React from 'react';
 import Input from './ui/Input';
@@ -7,21 +7,27 @@ import SelectInput from './ui/SelectInput';
 import Textarea from './ui/Textarea';
 import Button from './ui/Button';
 import Checkbox from './ui/Checkbox';
+import Switch from './ui/Switch';
 import { useDispatch, useSelector } from 'react-redux';
-import { addIssue, selectAllIssues } from '../slices/issuesSlice';
+import { addIssue, selectAllIssues, changeIssue } from '../slices/issuesSlice';
 import { differenceInDays, parseISO } from 'date-fns';
 import { nanoid } from '@reduxjs/toolkit';
-import { deepEqual } from '../utils';
+import { deepEqual, getStatus } from '../utils';
 import { twMerge } from 'tailwind-merge';
+import { RootState } from '../store';
+import { Dispatch, SetStateAction } from 'react';
+import { format } from 'date-fns';
+
 
 interface AddModalProps {
+  type: 'change' | 'add';
   riskLevels: RiskLevels[];
   departments: string[];
   inspections: string[];
   persons: string[];
   onClose: () => void;
-  updateNewIssueData: (key: keyof Issue, value: AddModalData) => void;
-  newIssueData: Issue;
+  setIssueData: Dispatch<SetStateAction<Issue>>;
+  issueData: Issue;
   resetData: () => void;
 }
 
@@ -35,6 +41,7 @@ interface ErrorsData {
   scheduledDate?: string;
   departments?: string;
   persons?: string;
+  executionDate: string;
 }
 
 // стейт errors для валидации кастомных чекбоксов
@@ -48,71 +55,93 @@ const errorsInitialState = {
   scheduledDate: '',
   departments: '',
   persons: '',
+  executionDate: '',
 };
 
 const AddModal = ({
+  type,
   riskLevels,
   departments,
   inspections,
   persons,
   onClose,
-  updateNewIssueData,
-  newIssueData,
+  setIssueData,
+  issueData,
   resetData,
 }: AddModalProps) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const allIssues = useSelector(selectAllIssues);
+  const reportDate = useSelector((state: RootState) => state.issues.reportDate);
   const [checkboxOpen, setCheckboxOpen] = useState<string | null>(null);
   const [errors, setErrors] = useState<ErrorsData>(errorsInitialState);
   const [inspectionType, setInspectionType] = useState<'existed' | 'new'>('new');
-  const allIssues = useSelector(selectAllIssues);
+
+  const updateIssueData = (key: keyof Issue, value: ModalData) => {
+    setIssueData((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const activeStatus = getStatus(
+    issueData.scheduledDate,
+    issueData.executionDate,
+    reportDate,
+    issueData.isRemoved ?? false,
+  );
 
   const validateForm = () => {
-    const startDate = parseISO(newIssueData.startInspectionDate);
-    const endDate = parseISO(newIssueData.endInspectionDate);
-    const scheduledDate = parseISO(newIssueData.scheduledDate);
+    const startDate = parseISO(issueData.startInspectionDate);
+    const endDate = parseISO(issueData.endInspectionDate);
+    const scheduledDate = parseISO(issueData.scheduledDate);
     const newErrors: ErrorsData = { ...errorsInitialState };
 
-    if (newIssueData.inspection.trim() === '') {
+    if (issueData.inspection.trim() === '') {
       newErrors.inspection = t('errors.inspection');
     }
-    if (newIssueData.startInspectionDate === '') {
+    if (issueData.startInspectionDate === '') {
       newErrors.startInspectionDate = t('errors.startInspectionDate');
     }
-    if (newIssueData.endInspectionDate === '') {
+    if (issueData.endInspectionDate === '') {
       newErrors.endInspectionDate = t('errors.endInspectionDate');
     }
     if (
-      newIssueData.startInspectionDate !== '' &&
-      newIssueData.endInspectionDate !== '' &&
+      issueData.startInspectionDate !== '' &&
+      issueData.endInspectionDate !== '' &&
       differenceInDays(endDate, startDate) < 0
     ) {
       newErrors.endInspectionDate = t('errors.endInspectionDateLength');
     }
-    if (newIssueData.auditViolation.trim() === '') {
+    if (issueData.auditViolation.trim() === '') {
       newErrors.violation = t('errors.violation');
     }
-    if (newIssueData.recommendation.trim() === '') {
+    if (issueData.recommendation.trim() === '') {
       newErrors.recommendation = t('errors.recommendation');
     }
-    if (newIssueData.riskLevel === '') {
+    if (issueData.riskLevel === '') {
       newErrors.riskLevel = t('errors.riskLevel');
     }
-    if (newIssueData.scheduledDate === '') {
+    if (issueData.scheduledDate === '') {
       newErrors.scheduledDate = t('errors.scheduledDate');
     }
     if (
-      newIssueData.scheduledDate !== '' &&
-      newIssueData.endInspectionDate !== '' &&
+      issueData.scheduledDate !== '' &&
+      issueData.endInspectionDate !== '' &&
       differenceInDays(scheduledDate, endDate) < 0
     ) {
       newErrors.scheduledDate = t('errors.scheduledDateLength');
     }
-    if (newIssueData.responsibleDepartment.length === 0) {
+    if (issueData.responsibleDepartment.length === 0) {
       newErrors.departments = t('errors.departments');
     }
-    if (newIssueData.responsiblePerson.length === 0) {
+    if (issueData.responsiblePerson.length === 0) {
       newErrors.persons = t('errors.persons');
+    }
+
+    // данные из режима "change" 
+    if (type === 'change' && issueData.executionDate) {
+      const executionDate = parseISO(issueData.executionDate)
+      if (differenceInDays(executionDate, endDate) < 0) {
+        newErrors.executionDate = t('errors.executionDateLength')
+      }
     }
 
     setErrors(newErrors);
@@ -122,7 +151,19 @@ const AddModal = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (validateForm()) {
-      dispatch(addIssue({ ...newIssueData, id: nanoid() }));
+      const formattedIssue = {
+        ...issueData,
+        executionDate: issueData.executionDate === '' ? null : issueData.executionDate
+      }
+      if (type === 'add') {
+        dispatch(addIssue({ ...issueData, id: nanoid() }));
+      }
+
+      if (type === 'change') {
+        const { id, number: _number, ...changes } = formattedIssue
+        dispatch(changeIssue({ id, changes }));
+      }
+
       resetData();
       onClose();
     }
@@ -130,9 +171,9 @@ const AddModal = ({
 
   const handleInspectionType = (type: 'new' | 'existed') => {
     setInspectionType(type);
-    updateNewIssueData('inspection', '');
-    updateNewIssueData('startInspectionDate', '');
-    updateNewIssueData('endInspectionDate', '');
+    updateIssueData('inspection', '');
+    updateIssueData('startInspectionDate', '');
+    updateIssueData('endInspectionDate', '');
     setErrors((prev) => ({
       ...prev,
       inspection: '',
@@ -144,38 +185,48 @@ const AddModal = ({
   const inspectionButtonClass = "p-1 text-[10px] md:text-[12px]"
   const textSizeClass = 'text-[11px] md:text-[12px]'
   const modalButtonClass = 'text-[10px] md:text-[13px]'
+  const borderClass = 'border border-border-warm bg-light p-4';
+  const titleClass = 'tracking-widest uppercase text-[11px] md:text-[12px]';
+  const statusStyles = {
+    open: 'p-1 bg-warning/10 text-status-warning border border-open uppercase',
+    closed: 'p-1 bg-success/10 border border-success text-success uppercase',
+    removed: 'p-1 bg-neutral/10 text-neutral line-through-none uppercase',
+    overdue: 'p-1 bg-danger/10 text-danger border border-danger uppercase',
+  };
 
   return (
     <form onSubmit={handleSubmit} noValidate>
       <div className="flex flex-wrap justify-between items-center p-4 gap-3">
         {/* ПРОВЕРКА */}
-        <div className="flex flex-wrap gap-2 p-1">
-          <Button
-            type="button"
-            onClick={() => handleInspectionType('existed')}
-            className={inspectionButtonClass}
-            isActive={inspectionType === 'existed'}
-            disabled={allIssues.length === 0}
-          >
-            {t('addModal.existedInspection')}
-          </Button>
-          <Button
-            type="button"
-            onClick={() => handleInspectionType('new')}
-            className={inspectionButtonClass}
-            isActive={inspectionType === 'new'}
-          >
-            {t('addModal.newInspection')}
-          </Button>
-        </div>
+        {type === 'add' ?
+          <div className="flex flex-wrap gap-2 p-1">
+            <Button
+              type="button"
+              onClick={() => handleInspectionType('existed')}
+              className={inspectionButtonClass}
+              isActive={inspectionType === 'existed'}
+              disabled={allIssues.length === 0}
+            >
+              {t('addModal.existedInspection')}
+            </Button>
+            <Button
+              type="button"
+              onClick={() => handleInspectionType('new')}
+              className={inspectionButtonClass}
+              isActive={inspectionType === 'new'}
+            >
+              {t('addModal.newInspection')}
+            </Button>
+          </div> : ''
+        }
         {inspectionType === 'new' ? (
           <Input
             type={'text'}
             labelText={t('table.inspection')}
             id={'inspection'}
-            value={newIssueData.inspection}
+            value={issueData.inspection}
             onChange={(e) => {
-              updateNewIssueData('inspection', e.target.value);
+              updateIssueData('inspection', e.target.value);
               setErrors((prev) => ({ ...prev, inspection: '' }));
             }}
             wrapperExtraClass="w-full"
@@ -191,9 +242,9 @@ const AddModal = ({
             name={'inspection'}
             optionsArrayData={inspections}
             placeholder={t('addModal.addInspection')}
-            value={newIssueData.inspection}
+            value={issueData.inspection}
             onChange={(e) => {
-              updateNewIssueData('inspection', e.target.value);
+              updateIssueData('inspection', e.target.value);
               setErrors((prev) => ({
                 ...prev,
                 inspection: '',
@@ -203,8 +254,8 @@ const AddModal = ({
               const inspectionData = allIssues.find(
                 (issue: Issue) => issue.inspection === e.target.value,
               );
-              updateNewIssueData('startInspectionDate', inspectionData?.startInspectionDate ?? '');
-              updateNewIssueData('endInspectionDate', inspectionData?.endInspectionDate ?? '');
+              updateIssueData('startInspectionDate', inspectionData?.startInspectionDate ?? '');
+              updateIssueData('endInspectionDate', inspectionData?.endInspectionDate ?? '');
             }}
             required={true}
             errorText={errors.inspection}
@@ -218,9 +269,9 @@ const AddModal = ({
           type={'date'}
           labelText={t('table.startInspectionDate')}
           id={'date-start'}
-          value={newIssueData.startInspectionDate}
+          value={issueData.startInspectionDate}
           onChange={(e) => {
-            updateNewIssueData('startInspectionDate', e.target.value);
+            updateIssueData('startInspectionDate', e.target.value);
             setErrors((prev) => ({ ...prev, startInspectionDate: '', endInspectionDate: '' }));
           }}
           wrapperExtraClass={'md:w-[45%] w-full'}
@@ -236,10 +287,10 @@ const AddModal = ({
           type={'date'}
           labelText={t('table.endInspectionDate')}
           id={'date-end'}
-          value={newIssueData.endInspectionDate}
+          value={issueData.endInspectionDate}
           onChange={(e) => {
-            updateNewIssueData('endInspectionDate', e.target.value);
-            setErrors((prev) => ({ ...prev, endInspectionDate: '', scheduledDate: '' }));
+            updateIssueData('endInspectionDate', e.target.value);
+            setErrors((prev) => ({ ...prev, endInspectionDate: '', scheduledDate: '', executionDate: '' }));
           }}
           wrapperExtraClass={'md:w-[45%] w-full'}
           required={true}
@@ -254,9 +305,9 @@ const AddModal = ({
           labelText={t('table.violation')}
           name={'violation'}
           placeholder={t('addModal.violationPlaceholder')}
-          value={newIssueData.auditViolation}
+          value={issueData.auditViolation}
           onChange={(e) => {
-            updateNewIssueData('auditViolation', e.target.value);
+            updateIssueData('auditViolation', e.target.value);
             setErrors((prev) => ({ ...prev, violation: '' }));
           }}
           rows={5}
@@ -272,9 +323,9 @@ const AddModal = ({
           labelText={t('table.recommendation')}
           name={'recommendation'}
           placeholder={t('addModal.recommendationPlaceholder')}
-          value={newIssueData.recommendation}
+          value={issueData.recommendation}
           onChange={(e) => {
-            updateNewIssueData('recommendation', e.target.value);
+            updateIssueData('recommendation', e.target.value);
             setErrors((prev) => ({ ...prev, recommendation: '' }));
           }}
           rows={5}
@@ -291,9 +342,9 @@ const AddModal = ({
           name={'risk-level'}
           optionsArrayData={riskLevels}
           placeholder={t('riskLevels.none')}
-          value={newIssueData.riskLevel}
+          value={issueData.riskLevel}
           onChange={(e) => {
-            updateNewIssueData('riskLevel', e.target.value);
+            updateIssueData('riskLevel', e.target.value);
             setErrors((prev) => ({ ...prev, riskLevel: '' }));
           }}
           widthClass={'md:w-[45%] w-full'}
@@ -309,9 +360,9 @@ const AddModal = ({
           type={'date'}
           labelText={t('table.scheduledDate')}
           id={'sheduled-date'}
-          value={newIssueData.scheduledDate}
+          value={issueData.scheduledDate}
           onChange={(e) => {
-            updateNewIssueData('scheduledDate', e.target.value);
+            updateIssueData('scheduledDate', e.target.value);
             setErrors((prev) => ({ ...prev, scheduledDate: '' }));
           }}
           wrapperExtraClass={'md:w-[45%] w-full'}
@@ -327,9 +378,9 @@ const AddModal = ({
           options={departments}
           placeholder={t('addModal.addDepartment')}
           className={textSizeClass}
-          value={newIssueData.responsibleDepartment}
+          value={issueData.responsibleDepartment}
           onChange={(data: string[]) => {
-            updateNewIssueData('responsibleDepartment', data);
+            updateIssueData('responsibleDepartment', data);
             setErrors((prev) => ({ ...prev, departments: '' }));
           }}
           isOpen={checkboxOpen === 'departments'}
@@ -348,9 +399,9 @@ const AddModal = ({
           options={persons}
           placeholder={t('addModal.addPerson')}
           className={textSizeClass}
-          value={newIssueData.responsiblePerson}
+          value={issueData.responsiblePerson}
           onChange={(data: string[]) => {
-            updateNewIssueData('responsiblePerson', data);
+            updateIssueData('responsiblePerson', data);
             setErrors((prev) => ({ ...prev, persons: '' }));
           }}
           labelText={t('table.responsiblePerson')}
@@ -362,6 +413,47 @@ const AddModal = ({
           errorText={errors.persons}
           labelClass={textSizeClass}
         />
+        {/* ЕСЛИ РЕЖИМ CHANGE */}
+        {/* ДАТА ИСПОЛНЕНИЯ */}
+        {type === 'change' ?
+          <>
+            <Input
+              type={'date'}
+              labelText={t('table.executionDateFull')}
+              id={'execution-date'}
+              value={issueData.executionDate ?? ''}
+              onChange={(e) => {
+                updateIssueData('executionDate', e.target.value)
+                setErrors((prev) => ({ ...prev, executionDate: '' }));
+              }}
+              wrapperExtraClass={' w-full'}
+              labelClass={textSizeClass}
+              className={textSizeClass}
+              errorText={errors.executionDate}
+            />
+            { /* ПЕРЕКЛЮЧЕНИЕ НА СТАТУС "СНЯТО" */}
+            <div className={twMerge(borderClass, 'bg-field-bg w-full flex flex-col gap-3')}>
+              <p className={titleClass}>
+                {t('status')} "{t('statuses.removed')}"
+              </p>
+              <Switch
+                text={t('changeModal.switchToRemoved')}
+                id={'removed-switch'}
+                name={'removed-switch'}
+                onChange={(e) => updateIssueData('isRemoved', e.target.checked)}
+                checked={issueData.isRemoved ?? false}
+                labelClass={textSizeClass}
+              />
+            </div>
+            {/* ПОКАЗ ТЕКУЩЕГО СТАТУСА */}
+            <div className={twMerge(borderClass, 'flex gap-2 w-full justify-start items-center')}>
+              <p className={twMerge(titleClass)}>
+                {t('changeModal.currentStatus')}
+              </p>
+              <span className={twMerge(statusStyles[activeStatus], 'text-[11px] md:text-[12px]')}>{t(`statuses.${activeStatus}`)}</span>
+            </div>
+          </> : ''
+        }
       </div>
 
       {/* ФУТЕР: КНОПКИ */}

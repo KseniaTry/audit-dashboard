@@ -13,12 +13,11 @@ import { RootState } from '../store';
 import { useEffect, useState } from 'react';
 import { selectIssuesWithStatuses, setAllIssues, setReportDate } from '../slices/issuesSlice';
 import { format, differenceInCalendarDays, parseISO } from 'date-fns';
-import { ModalActiveType, FilterState, Issue, FiltersData, AddModalData, DepartmentReportData } from '../types';
+import { ModalActiveType, FilterState, Issue, FiltersData, DepartmentReportData } from '../types';
 import { divideIssues, deepEqual } from '../utils';
 import Analytics from './Analytics';
 import Header from './Header';
 import AddModal from './AddModal';
-import ChangeModal from './ChangeModal';
 import DepartmentReport from './DepartmentReport';
 import Modal from './ui/Modal';
 import ManagementReport from './ManagementReport';
@@ -86,7 +85,7 @@ const Dashboard = () => {
     statuses: [],
     riskLevels: [],
   };
-  const initialNewData: Issue = {
+  const initialData: Issue = {
     id: '',
     inspection: '',
     startInspectionDate: '',
@@ -97,6 +96,8 @@ const Dashboard = () => {
     responsibleDepartment: [],
     responsiblePerson: [],
     scheduledDate: '',
+    executionDate: '',
+    isRemoved: false,
   };
 
   const departmentReportInitialData: DepartmentReportData = {
@@ -105,12 +106,12 @@ const Dashboard = () => {
 
   const currentDate = format(new Date(), 'yyyy-MM-dd');
   const [modalActive, setModalActive] = useState<ModalActiveType>(null);
-  const [activeIssueId, setActiveIssueId] = useState<number | null>(null);
+  const [activeIssueId, setActiveIssueId] = useState<string | null>(null);
   const [filters, setFilters] = useState<FilterState>(initialFiltersState);
   const [currentPage, setCurrentPage] = useState<number>(DEFAULT_PAGE);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const isFilterActive = !deepEqual(filters, initialFiltersState);
-  const [newIssueData, setNewIssueData] = useState<Issue>(initialNewData);
+  const [issueData, setIssueData] = useState<Issue>(initialData);
   const [departmentReportData, setDepartmentReportData] = useState<DepartmentReportData>(departmentReportInitialData)
   const reportDate = useSelector((state: RootState) => state.issues.reportDate);
 
@@ -134,12 +135,6 @@ const Dashboard = () => {
     setDepartmentReportData((prev) => ({ ...prev, [key]: newValue }))
   }
 
-  // ADD MODAL
-  // добавление новой записи
-  const updateNewIssueData = (key: keyof Issue, value: AddModalData) => {
-    setNewIssueData((prev) => ({ ...prev, [key]: value }));
-  };
-
   // закрытие модалок с отчетами
   const handleReportClose = () => {
     setModalActive(null)
@@ -147,7 +142,7 @@ const Dashboard = () => {
   }
 
   // сброс данных
-  const resetNewIssueData = () => setNewIssueData(initialNewData);
+  const resetIssueData = () => setIssueData(initialData);
 
   // ДЛЯ ФИЛЬТРОВ
   // добавление в объект с результатами фильтрации
@@ -173,6 +168,20 @@ const Dashboard = () => {
   const filteredIssues = getFilteredIssues(allIssues, filters); // данные после фильтра
   const filteredIssuesByReportDate = filteredIssues.filter((issue) => differenceInCalendarDays(parseISO(reportDate), parseISO(issue.endInspectionDate)) >= 0)
   const departmentReportIssues = allIssues.filter((issue) => issue.responsibleDepartment.includes(departmentReportData.department))
+
+  // клик по карточке для модалки
+  const onIssueClick = (id: string | null) => {
+    const activeIssue = allIssues.find((issue) => issue.id === id)
+    if (!activeIssue) return;
+    // для модалки change modal при клике на карточку для редактирования
+    setActiveIssueId(id);
+    setIssueData({
+      ...activeIssue,
+      executionDate: activeIssue.executionDate ?? '',
+      isRemoved: activeIssue.isRemoved ?? false,
+    });
+    setModalActive('change');
+  }
 
   // ДЛЯ ТАБЛИЦЫ ПАГИНАЦИЯ
   const totalPages = Math.ceil(allIssues.length / ITEMS_PER_PAGE);
@@ -223,10 +232,7 @@ const Dashboard = () => {
       />
       <Table
         issues={visibleIssues}
-        onIssueClick={(id) => {
-          setActiveIssueId(id);
-          setModalActive('change');
-        }}
+        onIssueClick={(id) => onIssueClick(id)}
         onShowMoreClick={handleShowMoreClick}
         onPaginationClick={handlePaginationClick}
         currentPage={currentPage}
@@ -277,17 +283,25 @@ const Dashboard = () => {
           onClose={() => {
             setModalActive(null);
             setActiveIssueId(null);
+            resetIssueData()
           }}
           title={t('changeModal.title')}
           modalType="change"
           position="bottom"
         >
-          <ChangeModal
-            issueId={activeIssueId}
+          <AddModal
+            type='change'
+            riskLevels={RISK_LEVELS}
+            departments={DEPARTMENTS}
+            inspections={inspections}
+            persons={PERSONS}
             onClose={() => {
               setModalActive(null);
               setActiveIssueId(null);
             }}
+            setIssueData={setIssueData}
+            issueData={issueData}
+            resetData={resetIssueData}
           />
         </Modal>
       ) : (
@@ -299,24 +313,25 @@ const Dashboard = () => {
           isOpen={modalActive === 'add'}
           onClose={() => {
             setModalActive(null);
-            resetNewIssueData();
+            resetIssueData();
           }}
           title={t('addModal.title')}
           modalType="add"
           size="full"
         >
           <AddModal
+            type='add'
             riskLevels={RISK_LEVELS}
             departments={DEPARTMENTS}
             inspections={inspections}
             persons={PERSONS}
             onClose={() => {
               setModalActive(null);
-              setNewIssueData(initialNewData);
+              setIssueData(initialData);
             }}
-            updateNewIssueData={updateNewIssueData}
-            newIssueData={newIssueData}
-            resetData={resetNewIssueData}
+            setIssueData={setIssueData}
+            issueData={issueData}
+            resetData={resetIssueData}
           />
         </Modal>
       ) : (
