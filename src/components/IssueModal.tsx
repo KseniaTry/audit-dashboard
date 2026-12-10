@@ -17,7 +17,7 @@ import { twMerge } from 'tailwind-merge';
 import { RootState } from '../store';
 import { Dispatch, SetStateAction } from 'react';
 
-interface AddModalProps {
+interface IssueModalProps {
   type: 'change' | 'add';
   riskLevels: RiskLevels[];
   departments: string[];
@@ -56,7 +56,7 @@ const errorsInitialState = {
   executionDate: '',
 };
 
-const AddModal = ({
+const IssueModal = ({
   type,
   riskLevels,
   departments,
@@ -66,7 +66,7 @@ const AddModal = ({
   setIssueData,
   issueData,
   resetData,
-}: AddModalProps) => {
+}: IssueModalProps) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const allIssues = useSelector(selectAllIssues);
@@ -483,4 +483,4 @@ const AddModal = ({
   );
 };
 
-export default AddModal;
+export default IssueModal;
