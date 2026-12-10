@@ -27,7 +27,7 @@ const Table = ({
   currentPage,
   totalPages,
   totalIssues,
-  isMobile
+  isMobile,
 }: TableData) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -51,7 +51,7 @@ const Table = ({
               onChange={(e) => dispatch(setReportDate(e.target.value))}
               wrapperExtraClass="flex-row items-center normal-case flex-nowrap "
               className="w-auto p-1 md:p-2 text-[12px] md:text-[14px]"
-              labelClass='text-[12px] md:text-[14px]'
+              labelClass="text-[12px] md:text-[14px]"
             />
             <p className="normal-case tracking-widest text-[12px] md:text-[14px]">
               {t('totalIssues')}
@@ -81,7 +81,9 @@ const Table = ({
             <div>{t('table.executionDate')}</div>
           </div>
           {issues?.map((issue) => {
-            return <Card key={issue.id} issue={issue} onIssueClick={onIssueClick} isMobile={isMobile} />;
+            return (
+              <Card key={issue.id} issue={issue} onIssueClick={onIssueClick} isMobile={isMobile} />
+            );
           })}
         </div>
         <Button

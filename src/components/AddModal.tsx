@@ -134,11 +134,11 @@ const AddModal = ({
       newErrors.persons = t('errors.persons');
     }
 
-    // данные из режима "change" 
+    // данные из режима "change"
     if (type === 'change' && issueData.executionDate) {
-      const executionDate = parseISO(issueData.executionDate)
+      const executionDate = parseISO(issueData.executionDate);
       if (differenceInDays(executionDate, endDate) < 0) {
-        newErrors.executionDate = t('errors.executionDateLength')
+        newErrors.executionDate = t('errors.executionDateLength');
       }
     }
 
@@ -151,14 +151,14 @@ const AddModal = ({
     if (validateForm()) {
       const formattedIssue = {
         ...issueData,
-        executionDate: issueData.executionDate === '' ? null : issueData.executionDate
-      }
+        executionDate: issueData.executionDate === '' ? null : issueData.executionDate,
+      };
       if (type === 'add') {
         dispatch(addIssue({ ...issueData, id: nanoid() }));
       }
 
       if (type === 'change') {
-        const { id, number: _number, ...changes } = formattedIssue
+        const { id, number: _number, ...changes } = formattedIssue;
         dispatch(changeIssue({ id, changes }));
       }
 
@@ -180,9 +180,9 @@ const AddModal = ({
     }));
   };
 
-  const inspectionButtonClass = "p-1 text-[10px] md:text-[12px]"
-  const textSizeClass = 'text-[11px] md:text-[12px]'
-  const modalButtonClass = 'text-[10px] md:text-[13px]'
+  const inspectionButtonClass = 'p-1 text-[10px] md:text-[12px]';
+  const textSizeClass = 'text-[11px] md:text-[12px]';
+  const modalButtonClass = 'text-[10px] md:text-[13px]';
   const borderClass = 'border border-border-warm bg-light p-4';
   const titleClass = 'tracking-widest uppercase text-[11px] md:text-[12px]';
   const statusStyles = {
@@ -196,7 +196,7 @@ const AddModal = ({
     <form onSubmit={handleSubmit} noValidate>
       <div className="flex flex-wrap justify-between items-center p-4 gap-3">
         {/* ПРОВЕРКА */}
-        {type === 'add' ?
+        {type === 'add' ? (
           <div className="flex flex-wrap gap-2 p-1">
             <Button
               type="button"
@@ -215,8 +215,10 @@ const AddModal = ({
             >
               {t('addModal.newInspection')}
             </Button>
-          </div> : ''
-        }
+          </div>
+        ) : (
+          ''
+        )}
         {inspectionType === 'new' ? (
           <Input
             type={'text'}
@@ -288,7 +290,12 @@ const AddModal = ({
           value={issueData.endInspectionDate}
           onChange={(e) => {
             updateIssueData('endInspectionDate', e.target.value);
-            setErrors((prev) => ({ ...prev, endInspectionDate: '', scheduledDate: '', executionDate: '' }));
+            setErrors((prev) => ({
+              ...prev,
+              endInspectionDate: '',
+              scheduledDate: '',
+              executionDate: '',
+            }));
           }}
           wrapperExtraClass={'md:w-[45%] w-full'}
           required={true}
@@ -413,7 +420,7 @@ const AddModal = ({
         />
         {/* ЕСЛИ РЕЖИМ CHANGE */}
         {/* ДАТА ИСПОЛНЕНИЯ */}
-        {type === 'change' ?
+        {type === 'change' ? (
           <>
             <Input
               type={'date'}
@@ -421,7 +428,7 @@ const AddModal = ({
               id={'execution-date'}
               value={issueData.executionDate ?? ''}
               onChange={(e) => {
-                updateIssueData('executionDate', e.target.value)
+                updateIssueData('executionDate', e.target.value);
                 setErrors((prev) => ({ ...prev, executionDate: '' }));
               }}
               wrapperExtraClass={' w-full'}
@@ -429,7 +436,7 @@ const AddModal = ({
               className={textSizeClass}
               errorText={errors.executionDate}
             />
-            { /* ПЕРЕКЛЮЧЕНИЕ НА СТАТУС "СНЯТО" */}
+            {/* ПЕРЕКЛЮЧЕНИЕ НА СТАТУС "СНЯТО" */}
             <div className={twMerge(borderClass, 'bg-field-bg w-full flex flex-col gap-3')}>
               <p className={titleClass}>
                 {t('status')} "{t('statuses.removed')}"
@@ -445,13 +452,15 @@ const AddModal = ({
             </div>
             {/* ПОКАЗ ТЕКУЩЕГО СТАТУСА */}
             <div className={twMerge(borderClass, 'flex gap-2 w-full justify-start items-center')}>
-              <p className={twMerge(titleClass)}>
-                {t('changeModal.currentStatus')}
-              </p>
-              <span className={twMerge(statusStyles[activeStatus], 'text-[11px] md:text-[12px]')}>{t(`statuses.${activeStatus}`)}</span>
+              <p className={twMerge(titleClass)}>{t('changeModal.currentStatus')}</p>
+              <span className={twMerge(statusStyles[activeStatus], 'text-[11px] md:text-[12px]')}>
+                {t(`statuses.${activeStatus}`)}
+              </span>
             </div>
-          </> : ''
-        }
+          </>
+        ) : (
+          ''
+        )}
       </div>
 
       {/* ФУТЕР: КНОПКИ */}
@@ -466,10 +475,7 @@ const AddModal = ({
         >
           {t('cancel')}
         </Button>
-        <Button
-          type="submit"
-          className={modalButtonClass}
-          variant="secondary">
+        <Button type="submit" className={modalButtonClass} variant="secondary">
           {t('save')}
         </Button>
       </footer>

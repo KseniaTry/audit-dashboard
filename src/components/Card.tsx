@@ -9,7 +9,7 @@ import { format, parseISO } from 'date-fns';
 interface CardsData {
   issue: Issue;
   onIssueClick: (id: string | null) => void;
-  isMobile: boolean
+  isMobile: boolean;
 }
 
 const Card = ({ issue, onIssueClick, isMobile }: CardsData) => {
@@ -60,17 +60,22 @@ const Card = ({ issue, onIssueClick, isMobile }: CardsData) => {
   const riskLevelVariant = riskLevelVariants[issue.riskLevel];
 
   return (
-    <div key={issue.id} className={cardsClass} tabIndex={0} onClick={() => {
-      if (!isMobile) {
-        onIssueClick(issue.id)
-      }
-    }}>
+    <div
+      key={issue.id}
+      className={cardsClass}
+      tabIndex={0}
+      onClick={() => {
+        if (!isMobile) {
+          onIssueClick(issue.id);
+        }
+      }}
+    >
       {/* кнопка "редактировать" на мобильной версии */}
       <Button
         type="button"
         onClick={(e) => {
-          e.stopPropagation()
-          onIssueClick(issue.id)
+          e.stopPropagation();
+          onIssueClick(issue.id);
         }}
         className="md:hidden p-1 col-start-4 row-start-1 border-accent rounded-sm font-bold w-[25px] h-[25px] ml-auto"
         aria-label={t('edit')}
@@ -105,7 +110,9 @@ const Card = ({ issue, onIssueClick, isMobile }: CardsData) => {
         )}
       >
         <p className="md:hidden">c</p>
-        <p className='whitespace-nowrap'>{format(parseISO(issue.startInspectionDate), 'dd.MM.yy')}</p>
+        <p className="whitespace-nowrap">
+          {format(parseISO(issue.startInspectionDate), 'dd.MM.yy')}
+        </p>
       </div>
       {/* ДАТА ОКОНЧАНИЯ ПРОВЕРКИ */}
       <div
@@ -116,7 +123,11 @@ const Card = ({ issue, onIssueClick, isMobile }: CardsData) => {
         )}
       >
         <p className="md:hidden">по</p>
-        <p className='whitespace-nowrap'>{issue.endInspectionDate === null ? '-' : format(parseISO(issue.endInspectionDate), 'dd.MM.yy')}</p>
+        <p className="whitespace-nowrap">
+          {issue.endInspectionDate === null
+            ? '-'
+            : format(parseISO(issue.endInspectionDate), 'dd.MM.yy')}
+        </p>
       </div>
       {/* НАРУШЕНИЕ */}
       <div className={twMerge(resetMdClass, 'px-1 col-start-1 col-end-5 row-start-3')}>
@@ -154,7 +165,7 @@ const Card = ({ issue, onIssueClick, isMobile }: CardsData) => {
       >
         <p className={twMerge(baseBadgeClass, colorClasses[riskLevelVariant], 'w-max')}>
           {t(`riskLevels.${issue.riskLevel}`)}
-          <span className='md:hidden'> риск</span>
+          <span className="md:hidden"> риск</span>
         </p>
       </div>
       {/* ОТВЕТСТВЕННОЕ ПОДРАЗДЕЛЕНИЕ */}
@@ -187,7 +198,9 @@ const Card = ({ issue, onIssueClick, isMobile }: CardsData) => {
       {/* ФАКТИЧЕСКАЯ ДАТА ИСПОЛНЕНИЯ */}
       <div className={twMerge(resetMdClass, 'col-start-3 col-end-5 row-start-7')}>
         <p className={labelClass}>{t('table.executionDate')}</p>
-        <p>{issue.executionDate === null ? '-' : format(parseISO(issue.executionDate), 'dd.MM.yy')}</p>
+        <p>
+          {issue.executionDate === null ? '-' : format(parseISO(issue.executionDate), 'dd.MM.yy')}
+        </p>
       </div>
     </div>
   );

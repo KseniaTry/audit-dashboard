@@ -33,5 +33,5 @@ export type Issue = {
 };
 
 export interface DepartmentReportData {
-  department: string,
+  department: string;
 }

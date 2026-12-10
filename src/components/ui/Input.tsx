@@ -27,7 +27,7 @@ const Input = ({
   return (
     <div className={twMerge(wrapperClass, wrapperExtraClass)}>
       {labelText ? (
-        <label className={twMerge("tracking-widest text-[14px]", labelClass)}>
+        <label className={twMerge('tracking-widest text-[14px]', labelClass)}>
           {labelText}
           {props.required && <span className="text-danger ml-1">*</span>}
           {errorText === '' ? (

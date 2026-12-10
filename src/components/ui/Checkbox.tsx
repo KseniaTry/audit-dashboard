@@ -89,10 +89,7 @@ const Checkbox = <T extends string>({
           onClick={() => (isOpen ? setCheckboxOpen(null) : setCheckboxOpen(id))}
           className={twMerge('flex items-center w-full min-w-0 overflow-hidden p-1', heightClass)}
         >
-          <span className='truncate w-full block'>
-            {choosenData}
-          </span>
-
+          <span className="truncate w-full block">{choosenData}</span>
         </div>
         {/* выпадающий список */}
         <div

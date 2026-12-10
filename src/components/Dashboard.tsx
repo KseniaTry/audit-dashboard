@@ -102,7 +102,7 @@ const Dashboard = () => {
 
   const departmentReportInitialData: DepartmentReportData = {
     department: '',
-  }
+  };
 
   const currentDate = format(new Date(), 'yyyy-MM-dd');
   const [modalActive, setModalActive] = useState<ModalActiveType>(null);
@@ -112,7 +112,9 @@ const Dashboard = () => {
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const isFilterActive = !deepEqual(filters, initialFiltersState);
   const [issueData, setIssueData] = useState<Issue>(initialData);
-  const [departmentReportData, setDepartmentReportData] = useState<DepartmentReportData>(departmentReportInitialData)
+  const [departmentReportData, setDepartmentReportData] = useState<DepartmentReportData>(
+    departmentReportInitialData,
+  );
   const reportDate = useSelector((state: RootState) => state.issues.reportDate);
 
   useEffect(() => {
@@ -132,14 +134,14 @@ const Dashboard = () => {
 
   // DEPARTMENT MODAL
   const updateDepartmentReportData = (key: keyof DepartmentReportData, newValue: string) => {
-    setDepartmentReportData((prev) => ({ ...prev, [key]: newValue }))
-  }
+    setDepartmentReportData((prev) => ({ ...prev, [key]: newValue }));
+  };
 
   // закрытие модалок с отчетами
   const handleReportClose = () => {
-    setModalActive(null)
-    dispatch(setReportDate(currentDate))
-  }
+    setModalActive(null);
+    dispatch(setReportDate(currentDate));
+  };
 
   // сброс данных
   const resetIssueData = () => setIssueData(initialData);
@@ -166,12 +168,17 @@ const Dashboard = () => {
   const departments = useSelector((state: RootState) => state.issues.departments);
   const years = [...new Set(allYears)];
   const filteredIssues = getFilteredIssues(allIssues, filters); // данные после фильтра
-  const filteredIssuesByReportDate = filteredIssues.filter((issue) => differenceInCalendarDays(parseISO(reportDate), parseISO(issue.endInspectionDate)) >= 0)
-  const departmentReportIssues = allIssues.filter((issue) => issue.responsibleDepartment.includes(departmentReportData.department))
+  const filteredIssuesByReportDate = filteredIssues.filter(
+    (issue) =>
+      differenceInCalendarDays(parseISO(reportDate), parseISO(issue.endInspectionDate)) >= 0,
+  );
+  const departmentReportIssues = allIssues.filter((issue) =>
+    issue.responsibleDepartment.includes(departmentReportData.department),
+  );
 
   // клик по карточке для модалки
   const onIssueClick = (id: string | null) => {
-    const activeIssue = allIssues.find((issue) => issue.id === id)
+    const activeIssue = allIssues.find((issue) => issue.id === id);
     if (!activeIssue) return;
     // для модалки change modal при клике на карточку для редактирования
     setActiveIssueId(id);
@@ -181,7 +188,7 @@ const Dashboard = () => {
       isRemoved: activeIssue.isRemoved ?? false,
     });
     setModalActive('change');
-  }
+  };
 
   // ДЛЯ ТАБЛИЦЫ ПАГИНАЦИЯ
   const totalPages = Math.ceil(allIssues.length / ITEMS_PER_PAGE);
@@ -249,10 +256,7 @@ const Dashboard = () => {
           modalType="report"
           position="bottom"
         >
-          <ManagementReport
-            statuses={STATUSES}
-            onClose={handleReportClose}
-          />
+          <ManagementReport statuses={STATUSES} onClose={handleReportClose} />
         </Modal>
       ) : (
         ''
@@ -271,7 +275,8 @@ const Dashboard = () => {
             onClose={handleReportClose}
             issues={departmentReportIssues}
             departmentReportData={departmentReportData}
-            updateDepartmentReportData={updateDepartmentReportData} />
+            updateDepartmentReportData={updateDepartmentReportData}
+          />
         </Modal>
       ) : (
         ''
@@ -283,14 +288,14 @@ const Dashboard = () => {
           onClose={() => {
             setModalActive(null);
             setActiveIssueId(null);
-            resetIssueData()
+            resetIssueData();
           }}
           title={t('changeModal.title')}
           modalType="change"
           position="bottom"
         >
           <AddModal
-            type='change'
+            type="change"
             riskLevels={RISK_LEVELS}
             departments={DEPARTMENTS}
             inspections={inspections}
@@ -320,7 +325,7 @@ const Dashboard = () => {
           size="full"
         >
           <AddModal
-            type='add'
+            type="add"
             riskLevels={RISK_LEVELS}
             departments={DEPARTMENTS}
             inspections={inspections}

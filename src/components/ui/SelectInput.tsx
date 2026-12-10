@@ -30,7 +30,7 @@ const SelectInput = ({
   return (
     <div className={twMerge(wrapperClass, widthClass)}>
       {labelText ? (
-        <label className={twMerge("tracking-widest uppercase text-[13px]", labelClass)}>
+        <label className={twMerge('tracking-widest uppercase text-[13px]', labelClass)}>
           {labelText}
           {props.required && <span className="text-red-500 ml-1">*</span>}
           {errorText === '' ? (

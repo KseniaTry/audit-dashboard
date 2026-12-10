@@ -14,46 +14,52 @@ import { RootState } from '../store';
 interface DepartmentReportProps {
   departments: string[];
   onClose: () => void;
-  issues: Issue[],
+  issues: Issue[];
   departmentReportData: DepartmentReportData;
   updateDepartmentReportData: (key: keyof DepartmentReportData, value: string) => void;
 }
 
 interface DepartmentReportErrorsData {
-  department: string,
-  reportDate: string,
+  department: string;
+  reportDate: string;
 }
 
 const departmentReportErrorsInitial = {
   department: '',
-  reportDate: ''
-}
+  reportDate: '',
+};
 
-const DepartmentReport = ({ departments, onClose, issues, departmentReportData, updateDepartmentReportData }: DepartmentReportProps) => {
+const DepartmentReport = ({
+  departments,
+  onClose,
+  issues,
+  departmentReportData,
+  updateDepartmentReportData,
+}: DepartmentReportProps) => {
   const { t } = useTranslation();
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
   const reportDate = useSelector((state: RootState) => state.issues.reportDate);
-  const [errors, setErrors] = useState<DepartmentReportErrorsData>(departmentReportErrorsInitial)
+  const [errors, setErrors] = useState<DepartmentReportErrorsData>(departmentReportErrorsInitial);
 
   const validateForm = () => {
     const newErrors: DepartmentReportErrorsData = { ...departmentReportErrorsInitial };
     if (departmentReportData.department === '') {
-      newErrors.department = t('errors.singleDepartment')
+      newErrors.department = t('errors.singleDepartment');
     }
     if (reportDate === '') {
-      newErrors.reportDate = t('errors.reportDate')
+      newErrors.reportDate = t('errors.reportDate');
     }
     setErrors(newErrors);
     return deepEqual(newErrors, departmentReportErrorsInitial);
-  }
+  };
 
   const handleDownload = async () => {
     if (validateForm()) {
-      const translateFn = (key: string, word: string) => t(`${key}.${word}`)
-      const fileName = `Отчет по поручениям (${departmentReportData.department})`
-      await exportToExcel({ issues, fileName, translateFn })
+      const translateFn = (key: string, word: string) => t(`${key}.${word}`);
+      const fileName = `Отчет по поручениям (${departmentReportData.department})`;
+      await exportToExcel({ issues, fileName, translateFn });
     }
-  }
+  };
 
   return (
     <form>
@@ -64,11 +70,11 @@ const DepartmentReport = ({ departments, onClose, issues, departmentReportData, 
           labelText={t('reportDate')}
           value={reportDate}
           onChange={(e) => {
-            setErrors((prev) => ({ ...prev, reportDate: '' }))
-            dispatch(setReportDate(e.target.value))
+            setErrors((prev) => ({ ...prev, reportDate: '' }));
+            dispatch(setReportDate(e.target.value));
           }}
           wrapperExtraClass="flex-row items-center flex-nowrap"
-          labelClass='text-[10px] md:text-[13px]'
+          labelClass="text-[10px] md:text-[13px]"
           className="w-auto text-[12px] md:text-[15px]"
           required={true}
           errorText={errors.reportDate}
@@ -78,12 +84,12 @@ const DepartmentReport = ({ departments, onClose, issues, departmentReportData, 
           name={'department'}
           optionsArrayData={departments}
           widthClass={'w-full'}
-          labelClass='text-[10px] md:text-[13px]'
+          labelClass="text-[10px] md:text-[13px]"
           className="text-[12px] md:text-[15px]"
           placeholder={t('filters.allDepartments')}
           value={departmentReportData.department}
           onChange={(e) => {
-            updateDepartmentReportData('department', e.target.value)
+            updateDepartmentReportData('department', e.target.value);
             setErrors((prev) => ({ ...prev, department: '' }));
           }}
           required={true}
@@ -92,15 +98,12 @@ const DepartmentReport = ({ departments, onClose, issues, departmentReportData, 
       </div>
       {/* ФУТЕР: КНОПКИ */}
       <footer className="flex justify-end items-center gap-3 border-t border-border-warm p-4">
-        <Button
-          type="button"
-          className='text-[10px] md:text-[13px]'
-          onClick={onClose}>
+        <Button type="button" className="text-[10px] md:text-[13px]" onClick={onClose}>
           {t('cancel')}
         </Button>
         <Button
           type="button"
-          className='text-[10px] md:text-[13px]'
+          className="text-[10px] md:text-[13px]"
           onClick={handleDownload}
           variant="secondary"
         >

@@ -16,17 +16,20 @@ const issuesSlice = createSlice({
   }),
   reducers: {
     setAllIssues: (state, action) => {
-      const newIssues = action.payload.map((issue: Issue, index: number) => ({ ...issue, number: issue.number ?? index + 1 }))
+      const newIssues = action.payload.map((issue: Issue, index: number) => ({
+        ...issue,
+        number: issue.number ?? index + 1,
+      }));
       issuesAdapter.setAll(state, newIssues);
     },
     deleteIssue: (state, action) => {
       issuesAdapter.removeOne(state, action.payload);
     },
     addIssue: (state, action) => {
-      const issues = Object.values(state.entities)
-      const numbers = issues.map((issue) => issue.number ?? 0)
-      const maxNumber = Math.max(0, ...numbers)
-      const newIssue = { ...action.payload, number: maxNumber + 1 }
+      const issues = Object.values(state.entities);
+      const numbers = issues.map((issue) => issue.number ?? 0);
+      const maxNumber = Math.max(0, ...numbers);
+      const newIssue = { ...action.payload, number: maxNumber + 1 };
       issuesAdapter.addOne(state, newIssue);
     },
     setReportDate: (state, action) => {
