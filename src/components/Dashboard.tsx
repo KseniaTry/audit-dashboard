@@ -17,7 +17,7 @@ import { ModalActiveType, FilterState, Issue, FiltersData, DepartmentReportData 
 import { divideIssues, deepEqual } from '../utils';
 import Analytics from './Analytics';
 import Header from './Header';
-import AddModal from './AddModal';
+import IssueModal from './IssueModal';
 import DepartmentReport from './DepartmentReport';
 import Modal from './ui/Modal';
 import ManagementReport from './ManagementReport';
@@ -176,6 +176,7 @@ const Dashboard = () => {
     issue.responsibleDepartment.includes(departmentReportData.department),
   );
 
+  // МОДАЛКИ
   // клик по карточке для модалки
   const onIssueClick = (id: string | null) => {
     const activeIssue = allIssues.find((issue) => issue.id === id);
@@ -188,6 +189,14 @@ const Dashboard = () => {
       isRemoved: activeIssue.isRemoved ?? false,
     });
     setModalActive('change');
+  };
+
+  const isIssueModalOpen = modalActive === 'add' || (modalActive === 'change' && Boolean(activeIssueId));
+
+  const handleCloseIssueModal = () => {
+    setModalActive(null);
+    setActiveIssueId(null);
+    resetIssueData();
   };
 
   // ДЛЯ ТАБЛИЦЫ ПАГИНАЦИЯ
@@ -282,65 +291,27 @@ const Dashboard = () => {
         ''
       )}
 
-      {modalActive === 'change' && activeIssueId ? (
+      {isIssueModalOpen && (
         <Modal
-          isOpen={modalActive === 'change'}
-          onClose={() => {
-            setModalActive(null);
-            setActiveIssueId(null);
-            resetIssueData();
-          }}
-          title={t('changeModal.title')}
-          modalType="change"
+          isOpen={isIssueModalOpen}
+          onClose={handleCloseIssueModal}
+          title={modalActive === 'change' ? t('changeModal.title') : t('addModal.title')}
+          modalType={modalActive}
           position="bottom"
+          size='full'
         >
-          <AddModal
-            type="change"
+          <IssueModal
+            type={modalActive}
             riskLevels={RISK_LEVELS}
             departments={DEPARTMENTS}
             inspections={inspections}
             persons={PERSONS}
-            onClose={() => {
-              setModalActive(null);
-              setActiveIssueId(null);
-            }}
+            onClose={handleCloseIssueModal}
             setIssueData={setIssueData}
             issueData={issueData}
             resetData={resetIssueData}
           />
         </Modal>
-      ) : (
-        ''
-      )}
-
-      {modalActive === 'add' ? (
-        <Modal
-          isOpen={modalActive === 'add'}
-          onClose={() => {
-            setModalActive(null);
-            resetIssueData();
-          }}
-          title={t('addModal.title')}
-          modalType="add"
-          size="full"
-        >
-          <AddModal
-            type="add"
-            riskLevels={RISK_LEVELS}
-            departments={DEPARTMENTS}
-            inspections={inspections}
-            persons={PERSONS}
-            onClose={() => {
-              setModalActive(null);
-              setIssueData(initialData);
-            }}
-            setIssueData={setIssueData}
-            issueData={issueData}
-            resetData={resetIssueData}
-          />
-        </Modal>
-      ) : (
-        ''
       )}
     </>
   );
