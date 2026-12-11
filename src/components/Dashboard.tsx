@@ -11,7 +11,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { RootState } from '../store';
 import { useEffect, useState } from 'react';
-import { selectIssuesWithStatuses, setAllIssues, setReportDate } from '../slices/issuesSlice';
+import { deleteIssue, selectIssuesWithStatuses, setAllIssues, setReportDate } from '../slices/issuesSlice';
 import { format, differenceInCalendarDays, parseISO } from 'date-fns';
 import { ModalActiveType, FilterState, Issue, FiltersData, DepartmentReportData } from '../types';
 import { divideIssues, deepEqual } from '../utils';
@@ -23,6 +23,7 @@ import Modal from './ui/Modal';
 import ManagementReport from './ManagementReport';
 import Table from './Table';
 import Filters from './Filters';
+import DeleteModal from './DeleteModal';
 
 const getFilteredIssues = (issues: Issue[], filters: FilterState): Issue[] => {
   const result = issues.filter((issue: Issue) => {
@@ -199,6 +200,25 @@ const Dashboard = () => {
     resetIssueData();
   };
 
+  // УДАЛЕНИЕ ISSUE
+  const handleDeleteIssue = () => {
+    dispatch(deleteIssue(activeIssueId))
+    setModalActive(null);
+    setActiveIssueId(null);
+  }
+
+  const handleCloseDeleteModal = () => {
+    setModalActive(null);
+    setActiveIssueId(null);
+  }
+
+  const handleDeleteModalClick = (id: string | null) => {
+    const activeIssue = allIssues.find((issue) => issue.id === id);
+    if (!activeIssue) return;
+    setActiveIssueId(id);
+    setModalActive('delete')
+  }
+
   // ДЛЯ ТАБЛИЦЫ ПАГИНАЦИЯ
   const totalPages = Math.ceil(allIssues.length / ITEMS_PER_PAGE);
   // для десктопа
@@ -249,6 +269,7 @@ const Dashboard = () => {
       <Table
         issues={visibleIssues}
         onIssueClick={(id) => onIssueClick(id)}
+        onDeleteModalClick={(id) => handleDeleteModalClick(id)}
         onShowMoreClick={handleShowMoreClick}
         onPaginationClick={handlePaginationClick}
         currentPage={currentPage}
@@ -313,6 +334,18 @@ const Dashboard = () => {
           />
         </Modal>
       )}
+
+      <Modal
+        isOpen={modalActive === 'delete'}
+        onClose={handleCloseDeleteModal}
+        title={t('changeModal.title')}
+        modalType='delete'
+        position='bottom'
+        size='dynamic'>
+        <DeleteModal
+          onDeleteClick={handleDeleteIssue}
+          onClose={handleCloseDeleteModal} />
+      </Modal>
     </>
   );
 };
