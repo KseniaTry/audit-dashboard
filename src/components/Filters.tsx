@@ -84,7 +84,7 @@ const Filters = ({
           {/* ПОИСК */}
           <div className="w-full flex flex-wrap gap-3">
             <div className="w-full flex flex-wrap gap-2">
-              <div className='flex justify-between w-full gap-3'>
+              <div className="flex justify-between w-full gap-3">
                 <Input
                   type="text"
                   id="search"

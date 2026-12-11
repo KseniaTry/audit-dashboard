@@ -13,12 +13,11 @@ import { RootState } from '../store';
 import { useEffect, useState } from 'react';
 import { selectIssuesWithStatuses, setAllIssues, setReportDate } from '../slices/issuesSlice';
 import { format, differenceInCalendarDays, parseISO } from 'date-fns';
-import { ModalActiveType, FilterState, Issue, FiltersData, AddModalData, DepartmentReportData } from '../types';
+import { ModalActiveType, FilterState, Issue, FiltersData, DepartmentReportData } from '../types';
 import { divideIssues, deepEqual } from '../utils';
 import Analytics from './Analytics';
 import Header from './Header';
-import AddModal from './AddModal';
-import ChangeModal from './ChangeModal';
+import IssueModal from './IssueModal';
 import DepartmentReport from './DepartmentReport';
 import Modal from './ui/Modal';
 import ManagementReport from './ManagementReport';
@@ -86,7 +85,7 @@ const Dashboard = () => {
     statuses: [],
     riskLevels: [],
   };
-  const initialNewData: Issue = {
+  const initialData: Issue = {
     id: '',
     inspection: '',
     startInspectionDate: '',
@@ -97,21 +96,25 @@ const Dashboard = () => {
     responsibleDepartment: [],
     responsiblePerson: [],
     scheduledDate: '',
+    executionDate: '',
+    isRemoved: false,
   };
 
   const departmentReportInitialData: DepartmentReportData = {
     department: '',
-  }
+  };
 
   const currentDate = format(new Date(), 'yyyy-MM-dd');
   const [modalActive, setModalActive] = useState<ModalActiveType>(null);
-  const [activeIssueId, setActiveIssueId] = useState<number | null>(null);
+  const [activeIssueId, setActiveIssueId] = useState<string | null>(null);
   const [filters, setFilters] = useState<FilterState>(initialFiltersState);
   const [currentPage, setCurrentPage] = useState<number>(DEFAULT_PAGE);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const isFilterActive = !deepEqual(filters, initialFiltersState);
-  const [newIssueData, setNewIssueData] = useState<Issue>(initialNewData);
-  const [departmentReportData, setDepartmentReportData] = useState<DepartmentReportData>(departmentReportInitialData)
+  const [issueData, setIssueData] = useState<Issue>(initialData);
+  const [departmentReportData, setDepartmentReportData] = useState<DepartmentReportData>(
+    departmentReportInitialData,
+  );
   const reportDate = useSelector((state: RootState) => state.issues.reportDate);
 
   useEffect(() => {
@@ -131,23 +134,17 @@ const Dashboard = () => {
 
   // DEPARTMENT MODAL
   const updateDepartmentReportData = (key: keyof DepartmentReportData, newValue: string) => {
-    setDepartmentReportData((prev) => ({ ...prev, [key]: newValue }))
-  }
-
-  // ADD MODAL
-  // добавление новой записи
-  const updateNewIssueData = (key: keyof Issue, value: AddModalData) => {
-    setNewIssueData((prev) => ({ ...prev, [key]: value }));
+    setDepartmentReportData((prev) => ({ ...prev, [key]: newValue }));
   };
 
   // закрытие модалок с отчетами
   const handleReportClose = () => {
-    setModalActive(null)
-    dispatch(setReportDate(currentDate))
-  }
+    setModalActive(null);
+    dispatch(setReportDate(currentDate));
+  };
 
   // сброс данных
-  const resetNewIssueData = () => setNewIssueData(initialNewData);
+  const resetIssueData = () => setIssueData(initialData);
 
   // ДЛЯ ФИЛЬТРОВ
   // добавление в объект с результатами фильтрации
@@ -171,8 +168,36 @@ const Dashboard = () => {
   const departments = useSelector((state: RootState) => state.issues.departments);
   const years = [...new Set(allYears)];
   const filteredIssues = getFilteredIssues(allIssues, filters); // данные после фильтра
-  const filteredIssuesByReportDate = filteredIssues.filter((issue) => differenceInCalendarDays(parseISO(reportDate), parseISO(issue.endInspectionDate)) >= 0)
-  const departmentReportIssues = allIssues.filter((issue) => issue.responsibleDepartment.includes(departmentReportData.department))
+  const filteredIssuesByReportDate = filteredIssues.filter(
+    (issue) =>
+      differenceInCalendarDays(parseISO(reportDate), parseISO(issue.endInspectionDate)) >= 0,
+  );
+  const departmentReportIssues = allIssues.filter((issue) =>
+    issue.responsibleDepartment.includes(departmentReportData.department),
+  );
+
+  // МОДАЛКИ
+  // клик по карточке для модалки
+  const onIssueClick = (id: string | null) => {
+    const activeIssue = allIssues.find((issue) => issue.id === id);
+    if (!activeIssue) return;
+    // для модалки change modal при клике на карточку для редактирования
+    setActiveIssueId(id);
+    setIssueData({
+      ...activeIssue,
+      executionDate: activeIssue.executionDate ?? '',
+      isRemoved: activeIssue.isRemoved ?? false,
+    });
+    setModalActive('change');
+  };
+
+  const isIssueModalOpen = modalActive === 'add' || (modalActive === 'change' && Boolean(activeIssueId));
+
+  const handleCloseIssueModal = () => {
+    setModalActive(null);
+    setActiveIssueId(null);
+    resetIssueData();
+  };
 
   // ДЛЯ ТАБЛИЦЫ ПАГИНАЦИЯ
   const totalPages = Math.ceil(allIssues.length / ITEMS_PER_PAGE);
@@ -223,10 +248,7 @@ const Dashboard = () => {
       />
       <Table
         issues={visibleIssues}
-        onIssueClick={(id) => {
-          setActiveIssueId(id);
-          setModalActive('change');
-        }}
+        onIssueClick={(id) => onIssueClick(id)}
         onShowMoreClick={handleShowMoreClick}
         onPaginationClick={handlePaginationClick}
         currentPage={currentPage}
@@ -243,10 +265,7 @@ const Dashboard = () => {
           modalType="report"
           position="bottom"
         >
-          <ManagementReport
-            statuses={STATUSES}
-            onClose={handleReportClose}
-          />
+          <ManagementReport statuses={STATUSES} onClose={handleReportClose} />
         </Modal>
       ) : (
         ''
@@ -265,62 +284,34 @@ const Dashboard = () => {
             onClose={handleReportClose}
             issues={departmentReportIssues}
             departmentReportData={departmentReportData}
-            updateDepartmentReportData={updateDepartmentReportData} />
-        </Modal>
-      ) : (
-        ''
-      )}
-
-      {modalActive === 'change' && activeIssueId ? (
-        <Modal
-          isOpen={modalActive === 'change'}
-          onClose={() => {
-            setModalActive(null);
-            setActiveIssueId(null);
-          }}
-          title={t('changeModal.title')}
-          modalType="change"
-          position="bottom"
-        >
-          <ChangeModal
-            issueId={activeIssueId}
-            onClose={() => {
-              setModalActive(null);
-              setActiveIssueId(null);
-            }}
+            updateDepartmentReportData={updateDepartmentReportData}
           />
         </Modal>
       ) : (
         ''
       )}
 
-      {modalActive === 'add' ? (
+      {isIssueModalOpen && (
         <Modal
-          isOpen={modalActive === 'add'}
-          onClose={() => {
-            setModalActive(null);
-            resetNewIssueData();
-          }}
-          title={t('addModal.title')}
-          modalType="add"
-          size="full"
+          isOpen={isIssueModalOpen}
+          onClose={handleCloseIssueModal}
+          title={modalActive === 'change' ? t('changeModal.title') : t('addModal.title')}
+          modalType={modalActive}
+          position="bottom"
+          size='full'
         >
-          <AddModal
+          <IssueModal
+            type={modalActive}
             riskLevels={RISK_LEVELS}
             departments={DEPARTMENTS}
             inspections={inspections}
             persons={PERSONS}
-            onClose={() => {
-              setModalActive(null);
-              setNewIssueData(initialNewData);
-            }}
-            updateNewIssueData={updateNewIssueData}
-            newIssueData={newIssueData}
-            resetData={resetNewIssueData}
+            onClose={handleCloseIssueModal}
+            setIssueData={setIssueData}
+            issueData={issueData}
+            resetData={resetIssueData}
           />
         </Modal>
-      ) : (
-        ''
       )}
     </>
   );

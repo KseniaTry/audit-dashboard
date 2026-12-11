@@ -71,7 +71,7 @@ const Analytics = ({ riskLevels, statuses, years, issues, isFilterActive }: Anal
 
   return (
     <section className="p-4 flex flex-wrap gap-[20px] w-full">
-      <div className='flex flex-col gap-2'>
+      <div className="flex flex-col gap-2">
         {/* ГОДЫ */}
         <div className="flex w-full gap-2 flex-wrap whitespace-normal">
           <Button
@@ -105,7 +105,8 @@ const Analytics = ({ riskLevels, statuses, years, issues, isFilterActive }: Anal
             isActive={tabActive === 'all'}
             onClick={() => setTabActive('all')}
             className="md:text-[12px] text-[10px]"
-            disabled={isFilterActive}>
+            disabled={isFilterActive}
+          >
             {t('analytics.totalIssues')} <span>({totalIssues})</span>
           </Button>
           <Button
@@ -135,9 +136,12 @@ const Analytics = ({ riskLevels, statuses, years, issues, isFilterActive }: Anal
                 <h3 className={cardTitleClass}>{t(`riskLevels.${riskLevel}`)}</h3>
                 <p className={twMerge(violationCountClass, colorClasses[variant], 'bg-field-bg')}>
                   {riskLevelCount}
-                  {isFilterActive ? <span className='text-[18px] text-text-main'>/ {totalIssues}</span> : ''}
+                  {isFilterActive ? (
+                    <span className="text-[18px] text-text-main">/ {totalIssues}</span>
+                  ) : (
+                    ''
+                  )}
                 </p>
-
               </div>
             );
           })}
@@ -181,7 +185,11 @@ const Analytics = ({ riskLevels, statuses, years, issues, isFilterActive }: Anal
                   className={twMerge(violationCountClass, colorClasses[variant], 'bg-transparent')}
                 >
                   {statusCount}
-                  {isFilterActive ? <span className='text-[18px] text-text-main'>/ {totalIssues}</span> : ''}
+                  {isFilterActive ? (
+                    <span className="text-[18px] text-text-main">/ {totalIssues}</span>
+                  ) : (
+                    ''
+                  )}
                 </p>
               </div>
             );

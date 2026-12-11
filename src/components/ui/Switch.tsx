@@ -12,7 +12,10 @@ interface SwitchData {
 
 const Switch = ({ text, id, name, checked, onChange, labelClass }: SwitchData) => {
   return (
-    <label className={twMerge("flex justify-start items-center flex-wrap cursor-pointer", labelClass)} htmlFor={id}>
+    <label
+      className={twMerge('flex justify-start items-center flex-wrap cursor-pointer', labelClass)}
+      htmlFor={id}
+    >
       <input
         className="sr-only peer"
         id={id}

@@ -8,7 +8,14 @@ interface TextareaData extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   labelClass?: string;
 }
 
-const Textarea = ({ labelText, widthClass, errorText = '', labelClass, className, ...props }: TextareaData) => {
+const Textarea = ({
+  labelText,
+  widthClass,
+  errorText = '',
+  labelClass,
+  className,
+  ...props
+}: TextareaData) => {
   const wrapperClass = 'flex flex-col flex-wrap gap-2';
   const inputClass =
     'w-full border border-border-warm md:min-w-[150px] border-2 p-2 bg-field-bg uppercase cursor-pointer text-[14px]';
