@@ -7,7 +7,7 @@ interface ModalData {
   isOpen: boolean;
   onClose: () => void;
   title: string;
-  modalType: 'add' | 'change' | 'report';
+  modalType: 'add' | 'change' | 'report' | 'delete';
   children: ReactNode;
   size?: 'full' | 'dynamic';
   position?: 'bottom' | 'center';

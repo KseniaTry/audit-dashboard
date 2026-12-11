@@ -5,19 +5,22 @@ import { Variants } from '../types';
 import { twMerge } from 'tailwind-merge';
 import Edit from './icons/Edit';
 import { format, parseISO } from 'date-fns';
+import Delete from './icons/Delete';
 
 interface CardsData {
   issue: Issue;
   onIssueClick: (id: string | null) => void;
+  onDeleteClick: (id: string | null) => void;
   isMobile: boolean;
 }
 
-const Card = ({ issue, onIssueClick, isMobile }: CardsData) => {
+const Card = ({ issue, onIssueClick, onDeleteClick, isMobile }: CardsData) => {
   const { t } = useTranslation();
 
-  const cardsClass = `
+  const cardsClass = `group 
             grid grid-cols-4 gap-[10px] text-[10px] p-[15px] w-full mx-auto bg-[#FFFFFF] 
             border border-border-warm shadow-sm break-words border-l-4 border-l-accent
+            md:hover:bg-table-header/5
             md:grid-cols-[40px_120px_90px_90px_180px_180px_110px_100px_120px_120px_100px_100px] 
             md:gap-2 md:w-max md:p-4 md:m-0 md:break-words
             md:text-xs md:text-gray-700 md:bg-card-bg
@@ -65,37 +68,53 @@ const Card = ({ issue, onIssueClick, isMobile }: CardsData) => {
       className={cardsClass}
       tabIndex={0}
       onClick={() => {
-        if (!isMobile) {
+        if (!isMobile && !window.getSelection()?.toString()) {
           onIssueClick(issue.id);
         }
       }}
     >
-      {/* кнопка "редактировать" на мобильной версии */}
-      <Button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          onIssueClick(issue.id);
-        }}
-        className="md:hidden p-1 col-start-4 row-start-1 border-accent rounded-sm font-bold w-[25px] h-[25px] ml-auto"
-        aria-label={t('edit')}
-      >
-        <Edit className="text-accent" />
-      </Button>
-      {/* обертка для карточки на мобилке (чтобы № и название проверки были вплотную) */}
+
+      {/* ОБЁРТКА ДЛЯ КАРТОЧКИ НА МОБИЛКЕ (№ и название проверки вплотную) */}
       <div className="flex items-baseline gap-2 col-start-1 col-end-4 row-start-1 md:contents">
-        <div className="font-bold text-gray-400">
+        <div className="font-bold text-gray-400 md:col-start-1 md:row-start-1">
           <p>
             <span className="md:hidden">{t('table.number')}</span>
             {issue.number}
           </p>
         </div>
-        <div>
+        <div className="md:col-start-2 md:row-start-1">
           <p className="md:text-text-main md:text-[13px] text-text-muted text-[14px] font-semibold tracking-tight leading-snug">
             {issue.inspection}
           </p>
         </div>
       </div>
+
+      {/* КНОПКИ "РЕДАКТИРОВАТЬ" И "УДАЛИТЬ" */}
+      <div className="flex gap-2 justify-end p-1 h-min col-start-4 row-start-1 md:flex-col md:items-start md:justify-start md:p-0 md:col-start-1 md:row-start-1 md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100 transition-opacity">
+        <Button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onIssueClick(issue.id);
+          }}
+          className="border-accent p-0 flex items-center justify-center rounded-sm w-[25px] h-[25px]"
+          aria-label={t('edit')}
+        >
+          <Edit className="text-accent w-4 h-4" />
+        </Button>
+        <Button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onDeleteClick(issue.id);
+          }}
+          className="border-accent p-0 flex items-center justify-center rounded-sm w-[25px] h-[25px]"
+          aria-label={t('delete')}
+        >
+          <Delete className="text-accent w-4 h-4" />
+        </Button>
+      </div>
+
       {/* остальные колонки */}
       {/* ПОДПИСЬ НА МОБИЛКЕ */}
       <div className="md:hidden min-[400px]:col-span-full col-start-1 md:col-end-2 row-start-2">
@@ -106,7 +125,7 @@ const Card = ({ issue, onIssueClick, isMobile }: CardsData) => {
         className={twMerge(
           resetMdClass,
           inspectionDatesClass,
-          'justify-end col-start-2 row-start-2',
+          'justify-center col-start-2 row-start-2',
         )}
       >
         <p className="md:hidden">c</p>

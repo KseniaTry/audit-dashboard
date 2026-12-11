@@ -11,6 +11,7 @@ import { setReportDate } from '../slices/issuesSlice';
 interface TableData {
   issues: Issue[];
   onIssueClick: (id: string | null) => void;
+  onDeleteModalClick: (id: string | null) => void;
   onShowMoreClick: () => void;
   onPaginationClick: (page: number) => void;
   currentPage: number;
@@ -22,6 +23,7 @@ interface TableData {
 const Table = ({
   issues,
   onIssueClick,
+  onDeleteModalClick,
   onPaginationClick,
   onShowMoreClick,
   currentPage,
@@ -82,7 +84,12 @@ const Table = ({
           </div>
           {issues?.map((issue) => {
             return (
-              <Card key={issue.id} issue={issue} onIssueClick={onIssueClick} isMobile={isMobile} />
+              <Card
+                key={issue.id}
+                issue={issue}
+                onDeleteClick={onDeleteModalClick}
+                onIssueClick={onIssueClick}
+                isMobile={isMobile} />
             );
           })}
         </div>
