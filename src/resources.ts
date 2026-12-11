@@ -94,6 +94,7 @@ export const resources = {
         add: 'Новая запись',
         change: 'Редактирование',
         report: 'Выгрузка',
+        delete: 'Удаление'
       },
       addModal: {
         title: 'Добавить рекомендацию',
@@ -123,6 +124,9 @@ export const resources = {
         total: 'Всего рекомендаций',
         percents: 'Процент исполнения',
       },
+      deleteModal: {
+        text: 'Вы действительно хотите удалить рекомендацию?'
+      }
     },
   },
 };

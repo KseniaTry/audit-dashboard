@@ -1,7 +1,7 @@
 export type Statuses = 'open' | 'overdue' | 'closed' | 'removed';
 export type RiskLevels = 'high' | 'medium' | 'low';
 export type Variants = 'danger' | 'warning' | 'success' | 'neutral';
-export type ModalActiveType = 'change' | 'add' | 'departmentReport' | 'managementReport' | null;
+export type ModalActiveType = 'change' | 'add' | 'departmentReport' | 'managementReport' | 'delete' | null;
 export type FiltersData = string[] | Statuses[] | RiskLevels[];
 export type ModalData = string | RiskLevels | string[] | boolean;
 
