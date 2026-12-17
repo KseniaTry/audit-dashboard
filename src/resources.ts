@@ -23,6 +23,7 @@ export const resources = {
         startInspectionDate: 'Введите дату начала проверки',
         endInspectionDate: 'Введите дату окончания проверки',
         endInspectionDateLength: 'Дата окончания проверки раньше даты начала',
+        endInspectionDateScheduledDate: 'Дата окончания проверки позже плановой даты исполнения одной из рекомендаций',
         violation: 'Опишите выявленное нарушение',
         recommendation: 'Опишите рекомендацию',
         riskLevel: 'Выберите уровень риска',
@@ -112,6 +113,7 @@ export const resources = {
         currentStatus: 'Статус после сохранения: ',
         switchToRemoved: 'Отметить как "СНЯТО"',
         removedChecked: 'Поручение снято с контроля',
+        warning: 'Предупреждение: при изменении названия проверки и даты начала и окончания проверки эти данные будут изменены во всех проверках с идентичным названием'
       },
       departmentReport: {
         title: 'Отчет для ССП',
@@ -125,6 +127,7 @@ export const resources = {
         percents: 'Процент исполнения',
       },
       deleteModal: {
+        title: 'Удалить запись',
         text: 'Вы действительно хотите удалить рекомендацию?'
       }
     },
