@@ -338,7 +338,7 @@ const Dashboard = () => {
       <Modal
         isOpen={modalActive === 'delete'}
         onClose={handleCloseDeleteModal}
-        title={t('changeModal.title')}
+        title={t('deleteModal.title')}
         modalType='delete'
         position='bottom'
         size='dynamic'>
