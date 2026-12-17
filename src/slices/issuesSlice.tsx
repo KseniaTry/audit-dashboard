@@ -36,6 +36,18 @@ const issuesSlice = createSlice({
       state.reportDate = action.payload;
     },
     changeIssue: (state, action) => {
+      const { inspection, startInspectionDate, endInspectionDate } = action.payload.changes
+      const { id } = action.payload
+      const oldInspectionData = state.entities[id]
+      if (!oldInspectionData) return;
+      // автоматическое обновление названия проверки и даты начала и окончания проверки при изменении этих данных один раз
+      if (inspection !== oldInspectionData.inspection ||
+        startInspectionDate !== oldInspectionData.startInspectionDate ||
+        endInspectionDate !== oldInspectionData.endInspectionDate) {
+        const allInspections = Object.values(state.entities).filter((issue) => issue.inspection === oldInspectionData.inspection && issue.id !== id)
+        const changes = allInspections.map((issue) => ({ id: issue.id, changes: { inspection, startInspectionDate, endInspectionDate } }))
+        issuesAdapter.updateMany(state, changes)
+      }
       issuesAdapter.updateOne(state, action.payload);
     },
   },

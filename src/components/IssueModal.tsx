@@ -134,7 +134,18 @@ const IssueModal = ({
       newErrors.persons = t('errors.persons');
     }
 
-    // данные из режима "change"
+    // ВАЛИДАЦИЯ ДАННЫХ ИЗ РЕЖИМА "change"
+    // проверяем, нормально ли будет изменить дату окончания проверки, так как от нее зависит еще плановая дата исполнения и фактическая дата (они не должны быть раньше окончания проверки)
+    // не даем поменять дату окончания если есть хотя бы одна рекомендация, которая не соответствует условиям, описанным выше
+    if (type === 'change' && issueData.endInspectionDate !== '') {
+      const currentIssue = allIssues.find((issue) => issue.id === issueData.id) // находим current issue в сторе так как данные могут поменяться и тогда сравнение с issueData по inspection может дать ложную информацию
+      const allInspectionsData = allIssues
+        .filter((issue) => issue.inspection === currentIssue?.inspection && issue.id !== issueData.id) // исключаем текущий id так как данные могут поменяться пользователем и в фильтр попадет некорректная информация по старым данным. по текущей задаче и так сработает валидация
+        .some((issue) => issue.scheduledDate < issueData.endInspectionDate || ((issue.executionDate) && issue.executionDate < issueData.endInspectionDate))
+      if (allInspectionsData) {
+        newErrors.endInspectionDate = t('errors.endInspectionDateScheduledDate')
+      }
+    }
     if (type === 'change' && issueData.executionDate) {
       const executionDate = parseISO(issueData.executionDate);
       if (differenceInDays(executionDate, endDate) < 0) {
@@ -304,7 +315,9 @@ const IssueModal = ({
           labelClass={textSizeClass}
           className={textSizeClass}
         />
-
+        {type === 'change' ?
+          <p className='w-full text-[10px] md: text-[11px] text-accent'>{t('changeModal.warning')}</p> : ''
+        }
         {/* НАРУШЕНИЕ */}
         <Textarea
           labelText={t('table.violation')}
