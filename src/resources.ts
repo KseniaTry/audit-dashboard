@@ -14,7 +14,8 @@ export const resources = {
       status: 'Статус',
       clear: 'Cбросить',
       save: 'Сохранить',
-      download: 'Скачать .xls',
+      downloadXls: 'Скачать .xls',
+      downloadPptx: 'Скачать .pptx',
       reportDate: 'Дата отчета',
       totalIssues: 'Кол-во записей: ',
       showMore: 'Показать еще',
@@ -121,7 +122,7 @@ export const resources = {
       },
       managementReport: {
         title: 'Отчет для руководства',
-        text: 'Файл включает сводную статистику и полный реестр рекомендаций на дату {{reportDate}}.',
+        text: 'Файл включает сводную статистику по выданным рекомендациям на дату {{reportDate}}.',
         preview: 'Предпросмотр статистики',
         total: 'Всего рекомендаций',
         percents: 'Процент исполнения',
