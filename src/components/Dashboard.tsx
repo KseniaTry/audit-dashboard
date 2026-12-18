@@ -286,7 +286,7 @@ const Dashboard = () => {
           modalType="report"
           position="bottom"
         >
-          <ManagementReport statuses={STATUSES} onClose={handleReportClose} />
+          <ManagementReport statuses={STATUSES} riskLevels={RISK_LEVELS} onClose={handleReportClose} />
         </Modal>
       ) : (
         ''
