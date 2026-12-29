@@ -70,7 +70,7 @@ const ManagementReport = ({ statuses, riskLevels, onClose }: ManagementReportDat
   const handleDownload = () => {
     if (validateForm()) {
       const translateFn = (key: string, word: string) => t(`${key}.${word}`);
-      exportToPptx({ statusesCounts, risksCounts, reportDate, translateFn })
+      exportToPptx({ statusesCounts, risksCounts, reportDate, overdueIssues, translateFn })
     }
   };
 
