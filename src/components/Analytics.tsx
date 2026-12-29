@@ -61,7 +61,7 @@ const Analytics = ({ riskLevels, statuses, years, issues, isFilterActive }: Anal
   // стили
   const blockWrapperClass = 'w-full flex flex-wrap gap-[0px]';
   const titleClass = 'uppercase tracking-widest font-bold text-[12px] mb-3';
-  const cardClass = 'w-full h-[130px] p-2 rounded-xl shadow-sm bg-card-bg max-[450px]:w-[48%]';
+  const cardClass = 'w-full h-[130px] p-2 rounded-xl shadow-sm bg-surface max-[450px]:w-[48%]';
   const cardsWrapperClass = 'flex gap-2 flex-nowrap w-full';
   const cardsWrapperMobileClass =
     'max-[450px]:flex-wrap max-[450px]:gap-1 max-[450px]:justify-between'; // отдельный класс для того чтобы применить перенос карточек только для статусов, а для рисков - оставить
@@ -134,7 +134,7 @@ const Analytics = ({ riskLevels, statuses, years, issues, isFilterActive }: Anal
             return (
               <div key={riskLevel} className={twMerge(cardClass)}>
                 <h3 className={cardTitleClass}>{t(`riskLevels.${riskLevel}`)}</h3>
-                <p className={twMerge(violationCountClass, colorClasses[variant], 'bg-field-bg')}>
+                <p className={twMerge(violationCountClass, colorClasses[variant], 'bg-surface')}>
                   {riskLevelCount}
                   {isFilterActive ? (
                     <span className="text-[18px] text-text-main">/ {totalIssues}</span>
@@ -177,7 +177,7 @@ const Analytics = ({ riskLevels, statuses, years, issues, isFilterActive }: Anal
                 className={twMerge(
                   cardClass,
                   colorClasses[variant],
-                  'border-l-2 bg-field-bg text-text-dark h-[80px]',
+                  'border-l-2 bg-surface text-text-dark h-[80px]',
                 )}
               >
                 <h4 className={cardTitleClass}> {t(`statuses.${status}`)}</h4>

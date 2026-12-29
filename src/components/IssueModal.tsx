@@ -194,7 +194,7 @@ const IssueModal = ({
   const inspectionButtonClass = 'p-1 text-[10px] md:text-[12px]';
   const textSizeClass = 'text-[11px] md:text-[12px]';
   const modalButtonClass = 'text-[10px] md:text-[13px]';
-  const borderClass = 'border border-border-warm bg-light p-4';
+  const borderClass = 'border border-border-warm bg-surface-subtle p-4';
   const titleClass = 'tracking-widest uppercase text-[11px] md:text-[12px]';
   const statusStyles = {
     open: 'p-1 bg-warning/10 text-status-warning border border-open uppercase',
@@ -450,7 +450,7 @@ const IssueModal = ({
               errorText={errors.executionDate}
             />
             {/* ПЕРЕКЛЮЧЕНИЕ НА СТАТУС "СНЯТО" */}
-            <div className={twMerge(borderClass, 'bg-field-bg w-full flex flex-col gap-3')}>
+            <div className={twMerge(borderClass, 'bg-surface w-full flex flex-col gap-3')}>
               <p className={titleClass}>
                 {t('status')} "{t('statuses.removed')}"
               </p>

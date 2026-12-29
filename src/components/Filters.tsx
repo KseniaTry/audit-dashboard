@@ -65,7 +65,7 @@ const Filters = ({
 
   return (
     <section className="p-4">
-      <fieldset className="border border-border-warm rounded-xl px-4 pb-4 pt-2.5 bg-field-bg shadow-sm w-full">
+      <fieldset className="border border-border-warm rounded-xl px-4 pb-4 pt-2.5 bg-surface shadow-sm w-full">
         <legend className="px-2 text-[11px] font-bold text-text-muted uppercase tracking-widest">
           <h2>{t('filters.title')}</h2>
         </legend>

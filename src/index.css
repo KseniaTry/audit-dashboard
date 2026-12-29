@@ -5,44 +5,40 @@
   --breakpoint-xs: max-width(400px);
   --font-sans: 'Rubik', system-ui, sans-serif;
 
-  /* --- Базовые цвета и фоны --- */
-  --color-page-bg: #f8f7f4; /* главный фон страницы */
-  --color-light: #f4f3ef; /* светлый фон, в основном идет как background */
-  --color-field-bg: #ffffff; /* фон инпутов и текстовых полей */
-  --color-base-btn-bg: #ffffff;
-  --color-modal-bg: #ffffff; /* фон модальных окон */
-  --color-table-header: #374151;
-  --color-card-bg: #ffffff; /* карточки в аналитике и карточки в таблице */
+  /* --- Поверхности и фоны --- */
+  --color-page-bg: #f8f7f4;         /* главный фон страницы */
+  --color-surface: #ffffff;         /* карточки, модалки, инпуты, белые кнопки */
+  --color-surface-subtle: #f4f3ef;  /* второстепенные подложки, превью в модалках */
+  --color-surface-hover: #f9f8f6;   /* мягкая подсветка при наведении (строки, карточки) */
+  --color-table-header: #374151;    /* шапка таблицы */
 
   /* --- Бордеры --- */
-  --color-border-warm: #eae9e2; /* границы серые */
-  --color-border-dark: #1a1a1a;
+  --color-border-warm: #eae9e2;     /* базовые тёплые границы */
+  --color-border-strong: #d1d5db;   /* акцентные / фокусные границы */
+  --color-border-dark: #1a1a1a;     /* тёмные контрастные границы */
 
   /* --- Шрифты и текст --- */
-  --color-text-muted: #9e9e9e; /* второстепенный текст / заголовки - темно-серые */
-  --color-text-main: #1a1a1a; /* основной текст таблицы (text-text-main) */
-  --color-text-light: #ffffff; /* светлый текст (если нужно выделить на темном фоне) */
+  --color-text-main: #1a1a1a;       /* основной тёмный текст */
+  --color-text-secondary: #6b7280;  /* второстепенный читаемый текст, подписи */
+  --color-text-muted: #9e9e9e;      /* плейсхолдеры, неактивные иконки */
+  --color-text-light: #ffffff;      /* белый текст на тёмном фоне */
 
-  /* --- Акценты --- */
-  --color-accent: #1e40af; /* акцентный синий */
-  --color-btn-dark: #11161b; /* акцентная кнопка «+ Добавить» в шапке */
-  --color-secondary-btn-bg: #9e9e9e;
+  /* --- Акценты и кнопки --- */
+  --color-accent: #1e40af;          /* акцентный синий */
+  --color-accent-soft: #eff6ff;     /* мягкий синий фон для активных фильтров/выделений */
+  --color-btn-dark: #11161b;        /* главная тёмная кнопка «+ Добавить» */
+  --color-btn-dark-hover: #262f38;  /* наведение на главную тёмную кнопку */
+  --color-secondary-btn-bg: #9e9e9e;/* второстепенная серая кнопка */
 
-  /* SUCCESS (Статус: Исполнено / Низкий риск) */
-  --color-success: #166534; /* Было #166534 (green-800) */
-
-  /* WARNING (Статус: В работе / Средний риск) */
-  --color-warning: #cba135; /* Сделали мягким оранжевым (amber-600) вместо синего */
-
-  /* DANGER (Статус: Просрочено / Высокий риск) */
-  --color-danger: #b91c1c; /* Сделали насыщенным красным (red-700) вместо бледного rose-300 */
-
-  /* NEUTRAL (Статус: Снято) */
-  --color-neutral: #6b7280;
+  /* --- Семантические статусы и риски --- */
+  --color-success: #166534;         /* Исполнено / Низкий риск */
+  --color-warning: #cba135;         /* В работе / Средний риск */
+  --color-danger: #b91c1c;          /* Просрочено / Высокий риск */
+  --color-neutral: #6b7280;         /* Снято */
 }
 
 body {
-  background-color: #f8f7f4;
-  color: #1a1a1a;
-  -webkit-font-smoothing: antialiased; /* сглаживание букв */
+  background-color: var(--color-page-bg);
+  color: var(--color-text-main);
+  -webkit-font-smoothing: antialiased;
 }

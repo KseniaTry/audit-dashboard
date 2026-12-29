@@ -38,7 +38,7 @@ const Checkbox = <T extends string>({
 }: CheckboxData<T>) => {
   const { t } = useTranslation();
   const wrapperClass =
-    'relative flex items-center px-3 md:text-[13px] md:min-w-[150px] uppercase border border-border-warm border-2 bg-field-bg cursor-pointer min-w-0 w-full';
+    'relative flex items-center px-3 md:text-[13px] md:min-w-[150px] uppercase border border-border-warm border-2 bg-surface cursor-pointer min-w-0 w-full';
   const isActiveOptionsClass = isOpen ? 'flex' : 'hidden';
   const choosenData = value.length === 0 ? placeholder : value.join(', ');
   const positionClass = isBottom ? 'bottom-full' : 'top-full';
@@ -96,7 +96,7 @@ const Checkbox = <T extends string>({
           onClick={(e) => e.stopPropagation()}
           className={twMerge(
             isActiveOptionsClass,
-            'absolute z-10 left-[-2px] right-[-2px] mt-[5px] flex-col border border-border-warm border-2 bg-field-bg p-3',
+            'absolute z-10 left-[-2px] right-[-2px] mt-[5px] flex-col border border-border-warm border-2 bg-surface p-3',
             positionClass,
           )}
         >

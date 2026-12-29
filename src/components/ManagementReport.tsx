@@ -81,7 +81,7 @@ const ManagementReport = ({ statuses, riskLevels, onClose }: ManagementReportDat
   // классы
   const countBaseClass = 'text-[14px] md:text-[16px] font-bold';
   const listItemClass =
-    'flex justify-between flex-wrap items-center bg-field-bg p-2 md:p-3 border border-border-warm tracking-wide text-[12px] md:text-[14px]';
+    'flex justify-between flex-wrap items-center bg-surface p-2 md:p-3 border border-border-warm tracking-wide text-[12px] md:text-[14px]';
   const countClass = {
     open: 'text-status-open ',
     closed: 'text-status-closed',
@@ -111,7 +111,7 @@ const ManagementReport = ({ statuses, riskLevels, onClose }: ManagementReportDat
           errorText={errors.reportDate}
         />
 
-        <div className="border border-border-warm bg-light p-1">
+        <div className="border border-border-warm bg-surface-subtle p-1">
           <h2 className="tracking-widest uppercase text-[12px] md:text-[14px] p-1 my-2">
             {t('managementReport.preview')}
           </h2>

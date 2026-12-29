@@ -18,7 +18,7 @@ const Textarea = ({
 }: TextareaData) => {
   const wrapperClass = 'flex flex-col flex-wrap gap-2';
   const inputClass =
-    'w-full border border-border-warm md:min-w-[150px] border-2 p-2 bg-field-bg uppercase cursor-pointer text-[14px]';
+    'w-full border border-border-warm md:min-w-[150px] border-2 p-2 bg-surface uppercase cursor-pointer text-[14px]';
   const errorClass = errorText === '' ? 'border-border-warm' : 'border-danger/50';
 
   return (

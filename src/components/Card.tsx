@@ -23,7 +23,7 @@ const Card = ({ issue, onIssueClick, onDeleteClick, isMobile }: CardsData) => {
             md:hover:bg-table-header/5
             md:grid-cols-[40px_120px_90px_90px_180px_180px_110px_100px_120px_120px_100px_100px] 
             md:gap-2 md:w-max md:p-4 md:m-0 md:break-words
-            md:text-xs md:text-gray-700 md:bg-card-bg
+            md:text-xs md:text-gray-700 md:bg-surface
             md:rounded-none md:shadow-none md:border-l-accent
             md:border-r-0 md:border-t md:border-b md:border-border-warm cursor-pointer animate-[fadeIn_0.2s_ease-in-out]`;
   const labelClass =
