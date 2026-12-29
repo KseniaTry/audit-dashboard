@@ -69,7 +69,11 @@ const ManagementReport = ({ statuses, riskLevels, onClose }: ManagementReportDat
   // загрузка
   const handleDownload = () => {
     if (validateForm()) {
-      const translateFn = (key: string, word: string) => t(`${key}.${word}`);
+      const translateFn = (
+        key: string,
+        word: string,
+        params?: Record<string, string | number>
+      ) => t(`${key}.${word}`, params);
       exportToPptx({ statusesCounts, risksCounts, reportDate, overdueIssues, translateFn })
     }
   };
