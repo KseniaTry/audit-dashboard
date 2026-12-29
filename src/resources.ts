@@ -78,6 +78,7 @@ export const resources = {
         scheduledDateFull: 'Плановая дата исполнения',
         executionDate: 'Фактическая дата',
         executionDateFull: 'Фактическая дата исполнения',
+        scheduledDateShort: 'Срок'
       },
       filters: {
         title: 'Фильтры',
