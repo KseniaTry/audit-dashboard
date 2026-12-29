@@ -13,7 +13,7 @@ interface pptxData {
     risksCounts: Record<RiskLevels, number>,
     reportDate: string,
     overdueIssues: Issue[],
-    translateFn: (key: string, word: string) => string;
+    translateFn: (key: string, word: string, params?: Record<string, string | number>) => string;
 }
 
 export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueIssues, translateFn }: pptxData) => {
@@ -26,7 +26,7 @@ export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueI
 
     // 3. Add 1+ objects (Tables, Shapes, etc.) to the Slide
     // заголовок
-    slide.addText('Исполнение рекомендаций Службы Внутреннего Аудита',
+    slide.addText(translateFn('slideText', 'title'),
         { x: 0.3, y: 0.25, w: 9.4, h: 0.35, color: "363636", fontSize: 16 });
     // рамка
     slide.addShape(pres.ShapeType.roundRect, {
@@ -40,13 +40,14 @@ export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueI
     })
 
     // диаграмма для статусов (по всем рекомендациям)
+    const parsedReportDate = format(parseISO(reportDate), 'dd.MM.yy')
     const statuses = Object.keys(statusesCounts).map((status) => translateFn('statuses', status))
     const statusesValues = Object.values(statusesCounts)
     const STATUS_COLORS: Record<Statuses, string> = { closed: '166534', open: 'cba135', overdue: 'b91c1c', removed: '6b7280' }
     const statusesColors = (Object.keys(statusesCounts) as Statuses[]).map((key) => STATUS_COLORS[key]);
     const statusesChartData = [
         {
-            name: `Статусы исполнения рекомендаций и количество рекомендаций СВА по состоянию на ${reportDate}`,
+            name: translateFn('slideText', 'statusesChartTitle', { reportDate: parsedReportDate }),
             labels: statuses,
             values: statusesValues,
         },
@@ -77,16 +78,15 @@ export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueI
     const risksValues = Object.values(risksCounts)
     const RISK_COLORS: Record<RiskLevels, string> = { low: '166534', medium: 'cba135', high: 'b91c1c' }
     const riskColors = (Object.keys(risksCounts) as RiskLevels[]).map((key) => RISK_COLORS[key]);
-    const parsedReportDate = format(parseISO(reportDate), 'dd.MM.yy')
     const risksChartData = [
         {
-            name: `Уровни рисков по неисполненным рекомендациям по состоянию на ${parsedReportDate}`,
+            name: translateFn('slideText', 'risksChartTitle', { reportDate: parsedReportDate }),
             labels: risks,
             values: risksValues,
         }]
 
     if (risks.length > 0) {
-        slide.addText(`Уровни рисков по просроченным рекомендациям по состоянию на ${parsedReportDate}`,
+        slide.addText(translateFn('slideText', 'statusesChartTitle', { reportDate: parsedReportDate }),
             {
                 x: 0.4,
                 y: 0.8,
@@ -117,7 +117,7 @@ export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueI
             });
 
     } else {
-        slide.addText('Просроченные рекомендации отсутствуют')
+        slide.addText(translateFn('slideText', 'noOverdueIssues', { reportDate: parsedReportDate }),)
     }
 
     // стрелка
@@ -146,7 +146,7 @@ export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueI
         ...text,
     ];
 
-    slide.addText('Просроченные рекомендации СВА с высоким риском',
+    slide.addText(translateFn('slideText', 'tableTitle'),
         { x: 4.15, y: 0.72, w: 5.5, h: 0.3, fontSize: 11, bold: true, color: '1F2937', margin: 0 })
     slide.addTable(rows, {
         x: 4.15,
@@ -158,7 +158,7 @@ export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueI
         colW: [0.4, 3, 1.5, 0.7]
     })
     if (tableText.length > 5) {
-        slide.addText(`* показаны только первые 10 рекомендаций из ${tableText.length}`, {
+        slide.addText(translateFn('slideText', 'show10', { totalCount: tableText.length }), {
             x: 4.15,
             y: 5.15,
             w: 5.6,
@@ -172,6 +172,6 @@ export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueI
     }
 
     // 4. Save the Presentation
-    pres.writeFile({ fileName: "СВА.pptx" });
+    pres.writeFile({ fileName: translateFn('slideText', 'fileName') });
 
 }
