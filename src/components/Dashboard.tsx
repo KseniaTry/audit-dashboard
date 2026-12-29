@@ -51,7 +51,8 @@ const getFilteredIssues = (issues: Issue[], filters: FilterState): Issue[] => {
     }
 
     if (filters.riskLevels.length > 0) {
-      if (!filters.riskLevels.includes(issue.riskLevel)) return false;
+      const risk = issue.riskLevel;
+      if (risk === '' || !filters.riskLevels.includes(risk)) return false;
     }
 
     if (issue.status && filters.statuses.length > 0) {
@@ -286,7 +287,7 @@ const Dashboard = () => {
           modalType="report"
           position="bottom"
         >
-          <ManagementReport statuses={STATUSES} onClose={handleReportClose} />
+          <ManagementReport statuses={STATUSES} riskLevels={RISK_LEVELS} onClose={handleReportClose} />
         </Modal>
       ) : (
         ''

@@ -107,7 +107,7 @@ const DepartmentReport = ({
           onClick={handleDownload}
           variant="secondary"
         >
-          {t('download')}
+          {t('downloadXls')}
         </Button>
       </footer>
     </form>
