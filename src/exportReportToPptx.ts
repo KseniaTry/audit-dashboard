@@ -86,7 +86,7 @@ export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueI
         }]
 
     if (risks.length > 0) {
-        slide.addText(translateFn('slideText', 'statusesChartTitle', { reportDate: parsedReportDate }),
+        slide.addText(translateFn('slideText', 'risksChartTitle', { reportDate: parsedReportDate }),
             {
                 x: 0.4,
                 y: 0.8,
@@ -117,7 +117,7 @@ export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueI
             });
 
     } else {
-        slide.addText(translateFn('slideText', 'noOverdueIssues', { reportDate: parsedReportDate }),)
+        slide.addText(translateFn('slideText', 'noOverdueIssues', { reportDate: parsedReportDate }), { x: 0.4, y: 1.5, w: 3.35, h: 0.6, align: 'center', fontSize: 10, color: '6B7280' })
     }
 
     // стрелка
@@ -138,10 +138,10 @@ export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueI
 
     const rows: pptxgen.TableRow[] = [
         [
-            { text: '№', options: { bold: true, fill: { color: 'F3F4F6' }, align: 'center' } },
-            { text: 'Рекомендация', options: { bold: true, fill: { color: 'F3F4F6' } } },
-            { text: 'ССП', options: { bold: true, fill: { color: 'F3F4F6' } } },
-            { text: 'Срок', options: { bold: true, fill: { color: 'F3F4F6' }, align: 'center' } },
+            { text: translateFn('table', 'number'), options: { bold: true, fill: { color: 'F3F4F6' }, align: 'center' } },
+            { text: translateFn('table', 'recommendation'), options: { bold: true, fill: { color: 'F3F4F6' } } },
+            { text: translateFn('table', 'responsibleDepartment'), options: { bold: true, fill: { color: 'F3F4F6' } } },
+            { text: translateFn('table', 'scheduledDateShort'), options: { bold: true, fill: { color: 'F3F4F6' }, align: 'center' } },
         ],
         ...text,
     ];
@@ -157,7 +157,7 @@ export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueI
         fontSize: 7,
         colW: [0.4, 3, 1.5, 0.7]
     })
-    if (tableText.length > 5) {
+    if (tableText.length > 10) {
         slide.addText(translateFn('slideText', 'show10', { totalCount: tableText.length }), {
             x: 4.15,
             y: 5.15,
