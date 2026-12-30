@@ -2,6 +2,7 @@ import pptxgen from "pptxgenjs";
 import { RiskLevels, Statuses } from "./types";
 import { Issue } from "./types";
 import { format, parseISO } from "date-fns";
+import { RISK_VARIANTS, STATUS_VARIANTS, VARIANT_STYLES } from "./const";
 
 function truncate(text: string, maxLength: number) {
     if (text.length <= maxLength) return text;
@@ -20,6 +21,17 @@ export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueI
     // 1. Create a Presentation
     const pres = new pptxgen();
     pres.layout = 'LAYOUT_16x9';
+    const SLIDE_COLORS = {
+        title: '1F2937',
+        light: 'FFFFFF',
+        dark: '000000',
+        muted: '6B7280',
+        tableHeaderBg: 'F3F4F6',
+        tableBorder: 'E5E7EB',
+        dangerBg: 'FEF2F2',
+        dangerBorder: 'FCA5A5',
+        dangerHex: VARIANT_STYLES.danger.hex
+    }
 
     // 2. Add a Slide to the presentation
     const slide = pres.addSlide();
@@ -27,15 +39,15 @@ export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueI
     // 3. Add 1+ objects (Tables, Shapes, etc.) to the Slide
     // заголовок
     slide.addText(translateFn('slideText', 'title'),
-        { x: 0.3, y: 0.25, w: 9.4, h: 0.35, color: "363636", fontSize: 16 });
+        { x: 0.3, y: 0.25, w: 9.4, h: 0.35, color: SLIDE_COLORS.title, fontSize: 16 });
     // рамка
     slide.addShape(pres.ShapeType.roundRect, {
         x: 0.3,
         y: 0.72,
         w: 3.55,
         h: 2.25,
-        fill: { color: 'FEF2F2' },
-        line: { color: 'FCA5A5', width: 1 },
+        fill: { color: SLIDE_COLORS.dangerBg },
+        line: { color: SLIDE_COLORS.dangerBorder, width: 1 },
         rectRadius: 0.15
     })
 
@@ -43,8 +55,9 @@ export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueI
     const parsedReportDate = format(parseISO(reportDate), 'dd.MM.yy')
     const statuses = Object.keys(statusesCounts).map((status) => translateFn('statuses', status))
     const statusesValues = Object.values(statusesCounts)
-    const STATUS_COLORS: Record<Statuses, string> = { closed: '166534', open: 'cba135', overdue: 'b91c1c', removed: '6b7280' }
-    const statusesColors = (Object.keys(statusesCounts) as Statuses[]).map((key) => STATUS_COLORS[key]);
+    const statusesColors = (Object.keys(statusesCounts) as Statuses[]).map(
+        (status) => VARIANT_STYLES[STATUS_VARIANTS[status]].hex
+    );
     const statusesChartData = [
         {
             name: translateFn('slideText', 'statusesChartTitle', { reportDate: parsedReportDate }),
@@ -64,20 +77,19 @@ export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueI
             showValue: true,
             showLabel: false,
             showPercent: true,
-            dataLabelPosition: 'bestFit', // вынесет подписи наружу по краям секторов(чтобы длинный текст статуса + число не обрезались внутри узкого куска пирога).
+            dataLabelPosition: 'bestFit',
             showLegend: true,
             legendPos: 'b',
             legendFontSize: 9,
             dataLabelFontSize: 10,
-            dataLabelColor: 'ffffff',
+            dataLabelColor: SLIDE_COLORS.light,
             chartColors: statusesColors
         });
 
     // диаграмма для рисков (только по просроченным рекомендациям)
     const risks = Object.keys(risksCounts).map((risk) => translateFn('riskLevels', risk))
     const risksValues = Object.values(risksCounts)
-    const RISK_COLORS: Record<RiskLevels, string> = { low: '166534', medium: 'cba135', high: 'b91c1c' }
-    const riskColors = (Object.keys(risksCounts) as RiskLevels[]).map((key) => RISK_COLORS[key]);
+    const riskColors = (Object.keys(risksCounts) as RiskLevels[]).map((risk) => VARIANT_STYLES[RISK_VARIANTS[risk]].hex);
     const risksChartData = [
         {
             name: translateFn('slideText', 'risksChartTitle', { reportDate: parsedReportDate }),
@@ -112,7 +124,7 @@ export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueI
                 legendPos: 'b',
                 legendFontSize: 9,
                 dataLabelFontSize: 8.5,
-                dataLabelColor: '000000',
+                dataLabelColor: SLIDE_COLORS.dark,
                 chartColors: riskColors
             });
 
@@ -123,8 +135,8 @@ export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueI
     // стрелка
     slide.addShape(pres.ShapeType.upArrow, {
         x: 1.92, y: 2.9, w: 0.3, h: 0.25,
-        fill: { color: 'FCA5A5' },
-        line: { color: 'B91C1C', width: 1 }
+        fill: { color: SLIDE_COLORS.dangerBorder },
+        line: { color: SLIDE_COLORS.dangerHex, width: 1 }
     })
 
     // таблица с рекомедациями первые 10
@@ -138,20 +150,20 @@ export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueI
 
     const rows: pptxgen.TableRow[] = [
         [
-            { text: translateFn('table', 'number'), options: { bold: true, fill: { color: 'F3F4F6' }, align: 'center' } },
-            { text: translateFn('table', 'recommendation'), options: { bold: true, fill: { color: 'F3F4F6' } } },
-            { text: translateFn('table', 'responsibleDepartment'), options: { bold: true, fill: { color: 'F3F4F6' } } },
-            { text: translateFn('table', 'scheduledDateShort'), options: { bold: true, fill: { color: 'F3F4F6' }, align: 'center' } },
+            { text: translateFn('table', 'number'), options: { bold: true, fill: { color: SLIDE_COLORS.tableHeaderBg }, align: 'center' } },
+            { text: translateFn('table', 'recommendation'), options: { bold: true, fill: { color: SLIDE_COLORS.tableHeaderBg } } },
+            { text: translateFn('table', 'responsibleDepartment'), options: { bold: true, fill: { color: SLIDE_COLORS.tableHeaderBg } } },
+            { text: translateFn('table', 'scheduledDateShort'), options: { bold: true, fill: { color: SLIDE_COLORS.tableHeaderBg }, align: 'center' } },
         ],
         ...text,
     ];
 
     slide.addText(translateFn('slideText', 'tableTitle'),
-        { x: 4.15, y: 0.72, w: 5.5, h: 0.3, fontSize: 11, bold: true, color: '1F2937', margin: 0 })
+        { x: 4.15, y: 0.72, w: 5.5, h: 0.3, fontSize: 11, bold: true, color: SLIDE_COLORS.title, margin: 0 })
     slide.addTable(rows, {
         x: 4.15,
         y: 1.05,
-        border: { pt: 0.5, color: 'E5E7EB' },
+        border: { pt: 0.5, color: SLIDE_COLORS.tableBorder },
         valign: 'middle',
         margin: [3, 4, 3, 4],
         fontSize: 7,
@@ -165,7 +177,7 @@ export const exportToPptx = ({ statusesCounts, risksCounts, reportDate, overdueI
             h: 0.25,
             fontSize: 8,
             italic: true,
-            color: '6B7280',
+            color: SLIDE_COLORS.muted,
             align: 'right',
             margin: 0
         })

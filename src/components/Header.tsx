@@ -14,7 +14,7 @@ const Header = ({ onModalOpen }: HeaderData) => {
   const reportIconClass = 'text-text-main w-[20px] h-[20px] md:w-[30px] md:h-[30px]';
 
   return (
-    <header className="p-4 bg-light border-b border-b-border-warm">
+    <header className="p-4 bg-surface-subtle border-b border-b-border-warm">
       <div className="flex flex-wrap items-center justify-between gap-3 md:gap-2">
         {/* ЛОГО */}
         <div className="flex flex-nowrap items-center justify-between gap-1 w-full lg:w-auto md:gap-3 lg:w-auto">

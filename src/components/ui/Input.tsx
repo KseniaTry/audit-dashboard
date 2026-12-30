@@ -20,7 +20,7 @@ const Input = ({
 }: InputData) => {
   const wrapperClass = 'flex flex-col flex-wrap gap-2 uppercase';
   const inputClass =
-    'w-full border border-border-warm md:min-w-[150px] border-2 p-2 bg-field-bg uppercase cursor-pointer text-[15px]';
+    'w-full border border-border-warm md:min-w-[150px] border-2 p-2 bg-surface uppercase cursor-pointer text-[15px]';
   const errorClass = errorText === '' ? 'border-border-warm' : 'border-danger/50';
   const disabledClass = props.disabled ? 'opacity-50' : '';
 

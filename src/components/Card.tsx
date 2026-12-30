@@ -1,11 +1,11 @@
 import { Issue } from '../types';
 import { useTranslation } from 'react-i18next';
 import Button from './ui/Button';
-import { Variants } from '../types';
 import { twMerge } from 'tailwind-merge';
 import Edit from './icons/Edit';
 import { format, parseISO } from 'date-fns';
 import Delete from './icons/Delete';
+import { VARIANT_STYLES, STATUS_VARIANTS, RISK_VARIANTS } from '../const';
 
 interface CardsData {
   issue: Issue;
@@ -23,7 +23,7 @@ const Card = ({ issue, onIssueClick, onDeleteClick, isMobile }: CardsData) => {
             md:hover:bg-table-header/5
             md:grid-cols-[40px_120px_90px_90px_180px_180px_110px_100px_120px_120px_100px_100px] 
             md:gap-2 md:w-max md:p-4 md:m-0 md:break-words
-            md:text-xs md:text-gray-700 md:bg-card-bg
+            md:text-xs md:text-gray-700 md:bg-surface
             md:rounded-none md:shadow-none md:border-l-accent
             md:border-r-0 md:border-t md:border-b md:border-border-warm cursor-pointer animate-[fadeIn_0.2s_ease-in-out]`;
   const labelClass =
@@ -33,34 +33,14 @@ const Card = ({ issue, onIssueClick, onDeleteClick, isMobile }: CardsData) => {
   const violationClass = 'md:font-normal md:mb-0 font-bold mb-[5px] text-[12px]';
   const borderClass = 'border-t border-border-warm pt-4 md:border-none md:pt-0';
   const resetMdClass = 'md:col-auto md:row-auto';
-
-  const statusVariants: Record<string, Variants> = {
-    open: 'warning',
-    closed: 'success',
-    removed: 'neutral',
-    overdue: 'danger',
-  };
-
-  const riskLevelVariants: Record<string, Variants> = {
-    low: 'success',
-    medium: 'warning',
-    high: 'danger',
-  };
-
   const baseBadgeClass = 'p-1 uppercase border border-none font-bold rounded-xl text-center';
-  const colorClasses = {
-    warning: 'bg-warning/10 text-warning',
-    danger: ' bg-danger/10 text-danger',
-    success: 'bg-success/10 text-success',
-    neutral: 'bg-neutral/10 text-neutral',
-  };
 
   if (!issue.status) {
     throw new Error();
   }
 
-  const statusVariant = statusVariants[issue.status];
-  const riskLevelVariant = riskLevelVariants[issue.riskLevel];
+  const statusVariant = STATUS_VARIANTS[issue.status];
+  const riskLevelVariant = RISK_VARIANTS[issue.riskLevel];
 
   return (
     <div
@@ -171,7 +151,7 @@ const Card = ({ issue, onIssueClick, onDeleteClick, isMobile }: CardsData) => {
           'max-w-[100px] max-[400px]:col-end-3 col-start-1 col-end-2 row-start-4',
         )}
       >
-        <p className={twMerge(baseBadgeClass, colorClasses[statusVariant])}>
+        <p className={twMerge(baseBadgeClass, VARIANT_STYLES[statusVariant].badge)}>
           {t(`statuses.${issue.status}`)}
         </p>
       </div>
@@ -182,7 +162,7 @@ const Card = ({ issue, onIssueClick, onDeleteClick, isMobile }: CardsData) => {
           'max-w-[90px] max-[400px]:col-start-3 col-start-2 col-end-3 row-start-4',
         )}
       >
-        <p className={twMerge(baseBadgeClass, colorClasses[riskLevelVariant], 'w-max')}>
+        <p className={twMerge(baseBadgeClass, VARIANT_STYLES[riskLevelVariant].badge, 'w-max')}>
           {t(`riskLevels.${issue.riskLevel}`)}
           <span className="md:hidden"> риск</span>
         </p>
@@ -218,7 +198,7 @@ const Card = ({ issue, onIssueClick, onDeleteClick, isMobile }: CardsData) => {
       <div className={twMerge(resetMdClass, 'col-start-3 col-end-5 row-start-7')}>
         <p className={labelClass}>{t('table.executionDate')}</p>
         <p>
-          {issue.executionDate === null ? '-' : format(parseISO(issue.executionDate), 'dd.MM.yy')}
+          {issue.executionDate ? format(parseISO(issue.executionDate), 'dd.MM.yy') : ''}
         </p>
       </div>
     </div>

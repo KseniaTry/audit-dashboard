@@ -5,7 +5,7 @@ import Button from './ui/Button';
 import { useState } from 'react';
 import { format } from 'date-fns';
 import { calculateCount, calculatePercents } from '../utils';
-import { statusVariants, riskLevelVariants, colorClasses } from '../const';
+import { STATUS_VARIANTS, RISK_VARIANTS, VARIANT_STYLES } from '../const';
 
 // блок аналитика показывает:
 // 1. общую картину по статусам и рискам по всем выданным поручениям за выбранный год.
@@ -61,7 +61,7 @@ const Analytics = ({ riskLevels, statuses, years, issues, isFilterActive }: Anal
   // стили
   const blockWrapperClass = 'w-full flex flex-wrap gap-[0px]';
   const titleClass = 'uppercase tracking-widest font-bold text-[12px] mb-3';
-  const cardClass = 'w-full h-[130px] p-2 rounded-xl shadow-sm bg-card-bg max-[450px]:w-[48%]';
+  const cardClass = 'w-full h-[130px] p-2 rounded-xl shadow-sm bg-surface max-[450px]:w-[48%]';
   const cardsWrapperClass = 'flex gap-2 flex-nowrap w-full';
   const cardsWrapperMobileClass =
     'max-[450px]:flex-wrap max-[450px]:gap-1 max-[450px]:justify-between'; // отдельный класс для того чтобы применить перенос карточек только для статусов, а для рисков - оставить
@@ -129,12 +129,12 @@ const Analytics = ({ riskLevels, statuses, years, issues, isFilterActive }: Anal
         </h2>
         <div className={cardsWrapperClass}>
           {riskLevels.map((riskLevel) => {
-            const variant = riskLevelVariants[riskLevel];
+            const variant = RISK_VARIANTS[riskLevel];
             const riskLevelCount = risksCounts[riskLevel] ?? 0;
             return (
               <div key={riskLevel} className={twMerge(cardClass)}>
                 <h3 className={cardTitleClass}>{t(`riskLevels.${riskLevel}`)}</h3>
-                <p className={twMerge(violationCountClass, colorClasses[variant], 'bg-field-bg')}>
+                <p className={twMerge(violationCountClass, VARIANT_STYLES[variant].pill, 'bg-surface')}>
                   {riskLevelCount}
                   {isFilterActive ? (
                     <span className="text-[18px] text-text-main">/ {totalIssues}</span>
@@ -149,12 +149,12 @@ const Analytics = ({ riskLevels, statuses, years, issues, isFilterActive }: Anal
         {/* полоса */}
         <div className={stripeWrapperClass}>
           {riskLevels.map((riskLevel) => {
-            const variant = riskLevelVariants[riskLevel];
+            const variant = RISK_VARIANTS[riskLevel];
             return (
               <div
                 key={riskLevel}
                 style={{ width: `${risksPercents[riskLevel]}%` }}
-                className={twMerge(colorClasses[variant], 'h-full')}
+                className={twMerge(VARIANT_STYLES[variant].pill, 'h-full')}
               ></div>
             );
           })}
@@ -169,20 +169,20 @@ const Analytics = ({ riskLevels, statuses, years, issues, isFilterActive }: Anal
         </h2>
         <div className={twMerge(cardsWrapperClass, cardsWrapperMobileClass)}>
           {statuses.map((status) => {
-            const variant = statusVariants[status];
+            const variant = STATUS_VARIANTS[status];
             const statusCount = statusesCounts[status] ?? 0;
             return (
               <div
                 key={status}
                 className={twMerge(
                   cardClass,
-                  colorClasses[variant],
-                  'border-l-2 bg-field-bg text-text-dark h-[80px]',
+                  VARIANT_STYLES[variant].pill,
+                  'border-l-2 bg-surface text-text-dark h-[80px]',
                 )}
               >
                 <h4 className={cardTitleClass}> {t(`statuses.${status}`)}</h4>
                 <p
-                  className={twMerge(violationCountClass, colorClasses[variant], 'bg-transparent')}
+                  className={twMerge(violationCountClass, VARIANT_STYLES[variant].pill, 'bg-transparent')}
                 >
                   {statusCount}
                   {isFilterActive ? (
@@ -198,12 +198,12 @@ const Analytics = ({ riskLevels, statuses, years, issues, isFilterActive }: Anal
         {/* полоса */}
         <div className={stripeWrapperClass}>
           {statuses.map((status) => {
-            const variant = statusVariants[status];
+            const variant = STATUS_VARIANTS[status];
             return (
               <div
                 key={status}
                 style={{ width: `${statusesPercents[status]}%` }}
-                className={twMerge(colorClasses[variant], 'h-full')}
+                className={twMerge(VARIANT_STYLES[variant].pill, 'h-full')}
               ></div>
             );
           })}

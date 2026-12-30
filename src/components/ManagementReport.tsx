@@ -11,7 +11,7 @@ import { calculateCount, deepEqual } from '../utils';
 import { selectIssuesWithStatuses } from '../slices/issuesSlice';
 import { useState } from 'react';
 import { exportToPptx } from '../exportReportToPptx';
-import { riskLevelVariants } from '../const';
+import { RISK_VARIANTS, STATUS_VARIANTS, VARIANT_STYLES } from '../const';
 
 interface ManagementReportData {
   statuses: Statuses[];
@@ -81,13 +81,7 @@ const ManagementReport = ({ statuses, riskLevels, onClose }: ManagementReportDat
   // классы
   const countBaseClass = 'text-[14px] md:text-[16px] font-bold';
   const listItemClass =
-    'flex justify-between flex-wrap items-center bg-field-bg p-2 md:p-3 border border-border-warm tracking-wide text-[12px] md:text-[14px]';
-  const countClass = {
-    open: 'text-status-open ',
-    closed: 'text-status-closed',
-    removed: 'text-text-main',
-    overdue: 'text-status-overdue',
-  };
+    'flex justify-between flex-wrap items-center bg-surface p-2 md:p-3 border border-border-warm tracking-wide text-[12px] md:text-[14px]';
 
   return (
     <form>
@@ -111,7 +105,7 @@ const ManagementReport = ({ statuses, riskLevels, onClose }: ManagementReportDat
           errorText={errors.reportDate}
         />
 
-        <div className="border border-border-warm bg-light p-1">
+        <div className="border border-border-warm bg-surface-subtle p-1">
           <h2 className="tracking-widest uppercase text-[12px] md:text-[14px] p-1 my-2">
             {t('managementReport.preview')}
           </h2>
@@ -122,10 +116,11 @@ const ManagementReport = ({ statuses, riskLevels, onClose }: ManagementReportDat
             </li>
             {statuses.map((status) => {
               const count = statusesCounts[status] ? statusesCounts[status] : 0;
+              const variant = STATUS_VARIANTS[status]
               return (
                 <li key={status} className={listItemClass}>
                   <p>{t(`statuses.${status}`)}:</p>
-                  <p className={twMerge(countBaseClass, countClass[status])}>{count}</p>
+                  <p className={twMerge(countBaseClass, VARIANT_STYLES[variant].text)}>{count}</p>
                   {status === 'overdue' ?
                     <div className='flex justify-between w-full mt-2'>
                       <p>Риски:</p>
@@ -134,7 +129,7 @@ const ManagementReport = ({ statuses, riskLevels, onClose }: ManagementReportDat
                           const count = risksCounts[riskLevel] ? risksCounts[riskLevel] : 0
                           return (
                             <div key={riskLevel} className='flex gap-1'>
-                              <span className={`w-2 h-2 rounded-full m-auto bg-${riskLevelVariants[riskLevel]}`} />
+                              <span className={twMerge(VARIANT_STYLES[RISK_VARIANTS[riskLevel]].dot, 'w-2 h-2 rounded-full m-auto')} />
                               <span className='lowercase'>{t(`riskLevels.${riskLevel}`)}: {count}</span>
                             </div>
                           )

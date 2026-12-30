@@ -15,6 +15,11 @@ export interface FilterState {
   riskLevels: RiskLevels[];
 }
 
+// '' для того чтобы добавить в селект "выберите уровень риска" в issueModal
+export type IssueFormState = Omit<Issue, 'riskLevel'> & {
+  riskLevel: RiskLevels | '';
+};
+
 export type Issue = {
   id: string;
   inspection: string;
@@ -22,7 +27,7 @@ export type Issue = {
   endInspectionDate: string;
   auditViolation: string;
   recommendation: string;
-  riskLevel: RiskLevels | ''; // null для того чтобы добавить в селект "выберите уровень риска" в addModal
+  riskLevel: RiskLevels;
   responsibleDepartment: string[];
   responsiblePerson: string[];
   scheduledDate: string;
@@ -35,3 +40,4 @@ export type Issue = {
 export interface DepartmentReportData {
   department: string;
 }
+

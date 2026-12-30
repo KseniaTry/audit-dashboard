@@ -32,10 +32,10 @@ const Modal = ({
       className={`${openClass} fixed inset-0 z-50 ${positionClass} justify-center md:items-center md:p-4 bg-black/20 backdrop-blur-sm`}
     >
       <div
-        className={`w-full md:w-[60%] ${sizeClass} bg-modal-bg border border-border-warm rounded-xl overflow-y-auto`}
+        className={`w-full md:w-[60%] ${sizeClass} bg-surface border border-border-warm rounded-xl overflow-y-auto`}
       >
         {/* ЗАГОЛОВОК */}
-        <header className="bg-light p-4 border-b border-b-border-warm">
+        <header className="bg-surface-subtle p-4 border-b border-b-border-warm">
           <div className="flex flex-wrap items-center justify-between gap-3 md:gap-2">
             <div>
               <p className="tracking-widest uppercase text-[10px] text-accent font-semibold">
