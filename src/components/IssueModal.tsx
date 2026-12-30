@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Issue, RiskLevels, ModalData } from '../types';
+import { Issue, RiskLevels, ModalData, IssueFormState } from '../types';
 import { useState } from 'react';
 import React from 'react';
 import Input from './ui/Input';
@@ -16,6 +16,7 @@ import { deepEqual, getStatus } from '../utils';
 import { twMerge } from 'tailwind-merge';
 import { RootState } from '../store';
 import { Dispatch, SetStateAction } from 'react';
+import { STATUS_VARIANTS, VARIANT_STYLES } from '../const';
 
 interface IssueModalProps {
   type: 'change' | 'add';
@@ -24,8 +25,8 @@ interface IssueModalProps {
   inspections: string[];
   persons: string[];
   onClose: () => void;
-  setIssueData: Dispatch<SetStateAction<Issue>>;
-  issueData: Issue;
+  setIssueData: Dispatch<SetStateAction<IssueFormState>>;
+  issueData: IssueFormState;
   resetData: () => void;
 }
 
@@ -196,12 +197,7 @@ const IssueModal = ({
   const modalButtonClass = 'text-[10px] md:text-[13px]';
   const borderClass = 'border border-border-warm bg-surface-subtle p-4';
   const titleClass = 'tracking-widest uppercase text-[11px] md:text-[12px]';
-  const statusStyles = {
-    open: 'p-1 bg-warning/10 text-status-warning border border-open uppercase',
-    closed: 'p-1 bg-success/10 border border-success text-success uppercase',
-    removed: 'p-1 bg-neutral/10 text-neutral line-through-none uppercase',
-    overdue: 'p-1 bg-danger/10 text-danger border border-danger uppercase',
-  };
+  const statusVariant = STATUS_VARIANTS[activeStatus]
 
   return (
     <form onSubmit={handleSubmit} noValidate>
@@ -466,7 +462,7 @@ const IssueModal = ({
             {/* ПОКАЗ ТЕКУЩЕГО СТАТУСА */}
             <div className={twMerge(borderClass, 'flex gap-2 w-full justify-start items-center')}>
               <p className={twMerge(titleClass)}>{t('changeModal.currentStatus')}</p>
-              <span className={twMerge(statusStyles[activeStatus], 'text-[11px] md:text-[12px]')}>
+              <span className={twMerge(VARIANT_STYLES[statusVariant].modalBadge, 'p-1 uppercase text-[11px] md:text-[12px]')}>
                 {t(`statuses.${activeStatus}`)}
               </span>
             </div>

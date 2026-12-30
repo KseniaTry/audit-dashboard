@@ -64,23 +64,58 @@ export const ITEMS_PER_PAGE = 10;
 export const PAGINATION_STUB = '...';
 export const DEFAULT_PAGE = 1;
 
-// analytics
-export const statusVariants: Record<string, Variants> = {
+// цвета (унифицировано для всего проекта) 
+export const STATUS_VARIANTS: Record<Statuses, Variants> = {
   open: 'warning',
   closed: 'success',
   removed: 'neutral',
   overdue: 'danger',
 };
 
-export const riskLevelVariants: Record<string, Variants> = {
+export const RISK_VARIANTS: Record<RiskLevels, Variants> = {
   low: 'success',
   medium: 'warning',
   high: 'danger',
 };
 
-export const colorClasses: Record<string, string> = {
-  warning: 'text-warning bg-warning/30 border-warning',
-  danger: 'text-danger bg-danger/30 border-danger',
-  success: 'text-success bg-success/30 border-success',
-  neutral: 'text-neutral bg-neutral/30 border-neutral',
+export const VARIANT_STYLES: Record<Variants, {
+  badge: string;      // для Card и Table (bg-warning/10 text-warning)
+  pill: string;       // для Analytics с рамкой (text-warning bg-warning/30 border-warning)
+  modalBadge: string; // для плашки статуса в IssueModal (с рамкой border-warning и т.д.)
+  text: string;       // для цифр в ManagementReport (text-warning, text-success...)
+  dot: string;        // для точек рисков и прогресс-баров (bg-warning, bg-success...)
+  hex: string;        // для диаграмм в exportToPptx ('cba135', '166534'...)
+}> = {
+  warning: {
+    badge: 'bg-warning/10 text-warning',
+    pill: 'text-warning bg-warning/30 border-warning',
+    modalBadge: 'bg-warning/10 text-warning border border-warning',
+    text: 'text-warning',
+    dot: 'bg-warning',
+    hex: 'cba135',
+  },
+  danger: {
+    badge: 'bg-danger/10 text-danger',
+    pill: 'text-danger bg-danger/30 border-danger',
+    modalBadge: 'bg-danger/10 text-danger border border-danger',
+    text: 'text-danger',
+    dot: 'bg-danger',
+    hex: 'b91c1c',
+  },
+  success: {
+    badge: 'bg-success/10 text-success',
+    pill: 'text-success bg-success/30 border-success',
+    modalBadge: 'bg-success/10 text-success border border-success',
+    text: 'text-success',
+    dot: 'bg-success',
+    hex: '166534',
+  },
+  neutral: {
+    badge: 'bg-neutral/10 text-neutral',
+    pill: 'text-neutral bg-neutral/30 border-neutral',
+    modalBadge: 'bg-neutral/10 text-neutral border border-neutral',
+    text: 'text-text-main', // для removed в ManagementReport
+    dot: 'bg-neutral',
+    hex: '6b7280',
+  },
 };

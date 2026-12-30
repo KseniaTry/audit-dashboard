@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import { FiltersData, Variants } from '../types';
+import { FiltersData } from '../types';
 import { Statuses, RiskLevels } from '../types';
 import Button from './ui/Button';
 import Input from './ui/Input';
 import { FilterState } from '../types';
 import Checkbox from './ui/Checkbox';
-import { RISK_LEVELS, STATUSES } from '../const';
+import { RISK_LEVELS, RISK_VARIANTS, STATUS_VARIANTS, STATUSES } from '../const';
 import Close from './icons/Close';
 import { useState } from 'react';
 
@@ -51,17 +51,6 @@ const Filters = ({
   };
 
   const widthClass = 'w-full md:flex-1 md:basis-0 min-w-0';
-  const statusVariants: Record<string, Variants> = {
-    open: 'warning',
-    closed: 'success',
-    removed: 'neutral',
-    overdue: 'danger',
-  };
-  const riskLevelVariants: Record<string, Variants> = {
-    low: 'success',
-    medium: 'warning',
-    high: 'danger',
-  };
 
   return (
     <section className="p-4">
@@ -165,7 +154,7 @@ const Filters = ({
               {t('filters.allStatuses')}
             </Button>
             {statuses.map((status) => {
-              const variant = statusVariants[status];
+              const variant = STATUS_VARIANTS[status];
               return (
                 <Button
                   type="button"
@@ -193,7 +182,7 @@ const Filters = ({
             </Button>
 
             {riskLevels.map((riskLevel) => {
-              const variant = riskLevelVariants[riskLevel];
+              const variant = RISK_VARIANTS[riskLevel];
               return (
                 <Button
                   type="button"

@@ -13,7 +13,7 @@ import { RootState } from '../store';
 import { useEffect, useState } from 'react';
 import { deleteIssue, selectIssuesWithStatuses, setAllIssues, setReportDate } from '../slices/issuesSlice';
 import { format, differenceInCalendarDays, parseISO } from 'date-fns';
-import { ModalActiveType, FilterState, Issue, FiltersData, DepartmentReportData } from '../types';
+import { ModalActiveType, FilterState, Issue, FiltersData, DepartmentReportData, IssueFormState } from '../types';
 import { divideIssues, deepEqual } from '../utils';
 import Analytics from './Analytics';
 import Header from './Header';
@@ -51,8 +51,7 @@ const getFilteredIssues = (issues: Issue[], filters: FilterState): Issue[] => {
     }
 
     if (filters.riskLevels.length > 0) {
-      const risk = issue.riskLevel;
-      if (risk === '' || !filters.riskLevels.includes(risk)) return false;
+      if (!filters.riskLevels.includes(issue.riskLevel)) return false;
     }
 
     if (issue.status && filters.statuses.length > 0) {
@@ -87,7 +86,7 @@ const Dashboard = () => {
     statuses: [],
     riskLevels: [],
   };
-  const initialData: Issue = {
+  const initialData: IssueFormState = {
     id: '',
     inspection: '',
     startInspectionDate: '',
@@ -113,7 +112,7 @@ const Dashboard = () => {
   const [currentPage, setCurrentPage] = useState<number>(DEFAULT_PAGE);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const isFilterActive = !deepEqual(filters, initialFiltersState);
-  const [issueData, setIssueData] = useState<Issue>(initialData);
+  const [issueData, setIssueData] = useState<IssueFormState>(initialData);
   const [departmentReportData, setDepartmentReportData] = useState<DepartmentReportData>(
     departmentReportInitialData,
   );
